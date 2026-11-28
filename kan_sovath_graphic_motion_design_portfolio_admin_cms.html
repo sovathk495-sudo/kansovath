@@ -1,0 +1,3640 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kan Sovath — Graphic Designer & Motion Artist</title>
+
+  <!-- Google Fonts: Syne (Display), Space Grotesk (Editorial Tech), Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['var(--font-display)', 'Syne', 'sans-serif'],
+            tech: ['Space Grotesk', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & THEME VARIABLES (Dark Default + Full Light Mode Support)
+       ========================================================================== */
+    :root {
+      --bg-main: #09090B;
+      --bg-surface: #121217;
+      --bg-surface-hover: #1A1A22;
+      --bg-glass: rgba(18, 18, 23, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text-primary: #FAFAFA;
+      --text-secondary: #A1A1AA;
+      --text-muted: #71717A;
+      --accent: #CCFF00;
+      --accent-fg: #09090B;
+      --accent-glow: rgba(204, 255, 0, 0.22);
+      --font-display: 'Syne';
+      --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="light"] {
+      --bg-main: #F7F7F5;
+      --bg-surface: #FFFFFF;
+      --bg-surface-hover: #F1F1EE;
+      --bg-glass: rgba(255, 255, 255, 0.82);
+      --border-subtle: rgba(9, 9, 11, 0.09);
+      --border-strong: rgba(9, 9, 11, 0.18);
+      --text-primary: #09090B;
+      --text-secondary: #52525B;
+      --text-muted: #71717A;
+      --shadow-card: 0 20px 45px rgba(9, 9, 11, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    /* Utility bindings to CSS variables */
+    .bg-main { background-color: var(--bg-main); }
+    .bg-surface { background-color: var(--bg-surface); }
+    .bg-surface-hover:hover { background-color: var(--bg-surface-hover); }
+    .glass-panel {
+      background-color: var(--bg-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+    }
+    .border-subtle { border-color: var(--border-subtle); }
+    .border-strong { border-color: var(--border-strong); }
+    .text-primary { color: var(--text-primary); }
+    .text-secondary { color: var(--text-secondary); }
+    .text-muted { color: var(--text-muted); }
+
+    .accent-bg {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+    }
+    .accent-text {
+      color: var(--accent);
+    }
+    .accent-border {
+      border-color: var(--accent);
+    }
+    .accent-ring:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px var(--accent);
+    }
+
+    /* Buttons & Micro-interactions */
+    .btn-accent {
+      background-color: var(--accent);
+      color: var(--accent-fg);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, opacity 0.2s ease;
+    }
+    .btn-accent:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px var(--accent-glow);
+    }
+    .btn-accent:active {
+      transform: translateY(0);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background-color: var(--bg-surface-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Form Inputs */
+    .studio-input {
+      width: 100%;
+      background-color: var(--bg-main);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      border-radius: 0.75rem;
+      padding: 0.75rem 1rem;
+      font-size: 0.925rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .studio-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .studio-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Infinite Kinetic Marquee */
+    .marquee-wrapper {
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee-scroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marquee-scroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Portfolio Card Hover */
+    .project-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-card);
+    }
+    .project-card .card-media {
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .project-card:hover .card-media {
+      transform: scale(1.04);
+    }
+
+    /* Modal Entrance */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(16px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-animate {
+      animation: modalIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Pulse Ring */
+    @keyframes pingSlow {
+      0% { transform: scale(1); opacity: 0.9; }
+      75%, 100% { transform: scale(2.1); opacity: 0; }
+    }
+    .ping-slow {
+      animation: pingSlow 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-main);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* Responsive Canvas Helper */
+    canvas.kinetic-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Subtle Hero Grid Overlay */
+    .hero-grid-bg {
+      background-size: 48px 48px;
+      background-image:
+        linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[var(--accent)] selection:text-[var(--accent-fg)]">
+
+  <!-- ========================================================================
+       ROOT APPLICATION CONTAINERS (Public Site vs Admin CMS)
+       ======================================================================== -->
+  <div id="public-app" class="min-h-screen flex flex-col"></div>
+  <div id="admin-app" class="hidden min-h-screen"></div>
+
+  <!-- Dynamic Modal Overlay Root -->
+  <div id="modal-root"></div>
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 max-w-sm w-[calc(100%-2.5rem)] pointer-events-none"></div>
+
+  <script>
+    /* ========================================================================
+       1. DEFAULT PORTFOLIO DATA & CONFIGURATION (100% Editable in Admin CMS)
+       ======================================================================== */
+    const STORAGE_KEY = 'kan_sovath_portfolio_cms_v1';
+
+    const ACCENT_PRESETS = [
+      { name: 'Kinetic Lime', hex: '#CCFF00' },
+      { name: 'Electric Violet', hex: '#8B5CF6' },
+      { name: 'Studio Coral', hex: '#FF4D4D' },
+      { name: 'Cyber Cyan', hex: '#00E5FF' },
+      { name: 'Solar Amber', hex: '#FFB800' },
+      { name: 'Hyper Pink', hex: '#FF2E93' },
+    ];
+
+    const ART_PRESETS = [
+      { id: 'kinetic-type', label: 'Kinetic Typography (Animated)', animated: true },
+      { id: 'vortex-brand', label: 'Vortex Identity System (Vector)', animated: false },
+      { id: 'chroma-3d', label: 'Chroma 3D Optics (Animated)', animated: true },
+      { id: 'solstice-poster', label: 'Solstice Festival Poster (Vector)', animated: false },
+      { id: 'pulse-ui', label: 'Pulse UI Motion Kit (Animated)', animated: true },
+      { id: 'lumina-arch', label: 'Lumina Architectural 3D (Animated)', animated: true },
+      { id: 'neon-grid', label: 'Cyber 3D Wireframe (Animated)', animated: true },
+      { id: 'editorial-swiss', label: 'Swiss Editorial Grid (Vector)', animated: false },
+    ];
+
+    const DEFAULT_STATE = {
+      theme: {
+        mode: 'dark',
+        accent: '#CCFF00',
+        displayFont: 'Syne',
+      },
+      profile: {
+        name: 'Kan Sovath',
+        monogram: 'KS',
+        role: 'Graphic Designer & Motion Artist',
+        location: 'Phnom Penh, Cambodia',
+        availability: 'Available for Freelance & Studio Projects',
+        heroHeadline: 'Designing Visuals That Move Culture.',
+        heroSubheadline: 'Multidisciplinary Graphic Designer & Motion Artist crafting bold brand systems, kinetic typography, and cinema-grade 3D visuals for ambitious studios and founders worldwide.',
+        marqueeText: 'GRAPHIC DESIGN, MOTION GRAPHICS, 3D VISUALS, BRAND IDENTITY, VISUAL EFFECTS, ART DIRECTION',
+        showreelTitle: 'Director’s Motion Showreel — 2026',
+        showreelSubtitle: '90 seconds of kinetic typography, 3D product films, broadcast packaging, and interactive motion systems.',
+        showreelUrl: '', // Leave empty to play the built-in HTML5 Canvas kinetic showreel
+        aboutTitle: 'Merging Swiss graphic discipline with contemporary motion choreography.',
+        aboutBio: 'Based in Phnom Penh, Cambodia, I partner with design studios, technology startups, and cultural brands to build memorable visual identities and high-impact motion graphics. From conceptual storyboarding and typography to Cinema 4D lighting and After Effects compositing, every frame is engineered with intention.',
+        stats: [
+          { value: '68+', label: 'Projects Delivered' },
+          { value: '6+ Yrs', label: 'Creative Experience' },
+          { value: '34+', label: 'Global Clients' },
+        ],
+        email: 'hello@kansovath.studio',
+        socials: {
+          behance: 'https://behance.net',
+          upwork: 'https://upwork.com',
+          instagram: 'https://instagram.com',
+          vimeo: 'https://vimeo.com',
+          linkedin: 'https://linkedin.com',
+        },
+      },
+      skills: [
+        'Adobe After Effects',
+        'Cinema 4D',
+        'Photoshop',
+        'Illustrator',
+        'Figma',
+        'Blender',
+        'D5 Render',
+        'Premiere Pro',
+      ],
+      services: [
+        {
+          id: 'srv-1',
+          icon: 'layers',
+          title: 'Brand & Graphic Design',
+          description: 'Complete identity systems, editorial posters, typography frameworks, packaging, and scalable brand guidelines built for clarity and cultural resonance.',
+          tags: ['Identity Systems', 'Posters', 'Art Direction'],
+        },
+        {
+          id: 'srv-2',
+          icon: 'film',
+          title: 'Motion Graphics & Animation',
+          description: 'Kinetic typography, brand launch trailers, explainer reels, social campaigns, and micro-interaction UI motion prototypes crafted in After Effects.',
+          tags: ['Kinetic Type', '2D/2.5D Motion', 'UI Motion'],
+        },
+        {
+          id: 'srv-3',
+          icon: 'box',
+          title: '3D Modeling & Rendering',
+          description: 'Photorealistic product films, procedural shaders, stylized 3D worlds, and architectural visualizations powered by Cinema 4D, Blender, and D5 Render.',
+          tags: ['Product Viz', 'Cinema 4D', 'ArchViz'],
+        },
+        {
+          id: 'srv-4',
+          icon: 'sparkles',
+          title: 'Film & Visual Direction',
+          description: 'End-to-end visual storytelling including styleframes, lighting direction, title sequences, compositing, and sound-reactive editorial finishing.',
+          tags: ['Styleframes', 'Title Design', 'VFX'],
+        },
+      ],
+      projects: [
+        {
+          id: 'proj-1',
+          title: 'Kinetic Type Showreel 2026',
+          category: 'Motion Design',
+          client: 'Studio Self-Initiated',
+          role: 'Direction, Typography & Animation',
+          year: '2026',
+          featured: true,
+          deliverables: '90s Motion Reel, Social Cutdowns, Styleframes',
+          tools: ['Adobe After Effects', 'Illustrator', 'Premiere Pro'],
+          description: 'An energetic showcase of contemporary kinetic typography exploring rhythm, variable font morphing, Swiss grid deconstruction, and sound-synced transitions. Engineered to highlight expressive motion design for digital campaigns and broadcast openers.',
+          coverMode: 'preset',
+          coverPreset: 'kinetic-type',
+          coverImage: '',
+          videoUrl: '',
+        },
+        {
+          id: 'proj-2',
+          title: 'Vortex Brand Identity System',
+          category: 'Graphic Design',
+          client: 'Vortex Audio Labs',
+          role: 'Lead Brand Designer',
+          year: '2026',
+          featured: true,
+          deliverables: 'Logo Architecture, Brand Book, Packaging, Merch',
+          tools: ['Illustrator', 'Photoshop', 'Figma'],
+          description: 'A high-contrast, precision-engineered visual identity for an acoustic hardware manufacturer. Built around a modular concentric emblem that translates seamlessly across milled aluminum hardware engravings, packaging, and digital touchpoints.',
+          coverMode: 'preset',
+          coverPreset: 'vortex-brand',
+          coverImage: '',
+          videoUrl: '',
+        },
+        {
+          id: 'proj-3',
+          title: 'Chroma 3D Product Film',
+          category: '3D & Motion',
+          client: 'Chroma Optics Co.',
+          role: '3D Generalist & Motion Director',
+          year: '2025',
+          featured: true,
+          deliverables: '45s Launch Film, 3D Hero Stills, Lighting Lookdev',
+          tools: ['Cinema 4D', 'Blender', 'Adobe After Effects'],
+          description: 'A tactile 3D product reveal exploring refractive glass dispersion, caustic light trails, and weightless camera choreography. Rendered in 4K with custom procedural iridescent materials and composited for flagship launch screens.',
+          coverMode: 'preset',
+          coverPreset: 'chroma-3d',
+          coverImage: '',
+          videoUrl: '',
+        },
+        {
+          id: 'proj-4',
+          title: 'Solstice Music Festival Posters',
+          category: 'Graphic Design',
+          client: 'Solstice Cultural Collective',
+          role: 'Graphic Designer & Illustrator',
+          year: '2025',
+          featured: false,
+          deliverables: 'A1 Print Series, Stage Banners, Wayfinding, Social Kit',
+          tools: ['Illustrator', 'Photoshop'],
+          description: 'A vibrant editorial poster series celebrating Phnom Penh’s underground electronic and indie music scene. Combining bold Neo-Grotesque typography, halftone solar motifs, and kinetic frequency graphics across print and LED stage backdrops.',
+          coverMode: 'preset',
+          coverPreset: 'solstice-poster',
+          coverImage: '',
+          videoUrl: '',
+        },
+        {
+          id: 'proj-5',
+          title: 'Pulse UI Motion Kit',
+          category: 'Motion Design',
+          client: 'Pulse Fintech Asia',
+          role: 'Motion Systems Designer',
+          year: '2025',
+          featured: false,
+          deliverables: 'Motion Guidelines, Lottie Prototypes, App Launch Trailer',
+          tools: ['Figma', 'Adobe After Effects'],
+          description: 'A comprehensive motion design language for a next-generation mobile banking platform. Includes custom spring-physics curves, fluid card transitions, tactile balance counters, and developer-ready timing documentation.',
+          coverMode: 'preset',
+          coverPreset: 'pulse-ui',
+          coverImage: '',
+          videoUrl: '',
+        },
+        {
+          id: 'proj-6',
+          title: 'Lumina Architectural 3D Visualization',
+          category: '3D & Motion',
+          client: 'Lumina Spatial Architects',
+          role: '3D Visualization & Atmosphere Artist',
+          year: '2026',
+          featured: false,
+          deliverables: 'Exterior Cinema Stills, Dusk Walkthrough Film, Lighting Study',
+          tools: ['D5 Render', 'Blender', 'Photoshop', 'Premiere Pro'],
+          description: 'Atmospheric architectural visualization for a monolithic lakeside pavilion. Focused on dramatic volumetric sunlight, raw concrete materiality, shimmering water reflections, and slow cinematic camera pans from golden hour to twilight.',
+          coverMode: 'preset',
+          coverPreset: 'lumina-arch',
+          coverImage: '',
+          videoUrl: '',
+        },
+      ],
+      messages: [
+        {
+          id: 'msg-1',
+          name: 'Elena Rostova',
+          email: 'elena@nordicstudio.co',
+          projectType: 'Motion Graphics & 3D',
+          budget: '$3,000 – $7,000',
+          message: 'Hi Kan! We loved the Chroma 3D Product Film. Our studio is launching a new smart audio speaker in Q2 and would love to discuss a 45-second 3D teaser film.',
+          date: '2026-11-26 14:20',
+          read: false,
+        },
+        {
+          id: 'msg-2',
+          name: 'Sokha Meas',
+          email: 'sokha@mekongventures.kh',
+          projectType: 'Brand Identity System',
+          budget: '$1,500 – $3,000',
+          message: 'Hello Sovath, looking for a complete rebrand and motion logo intro for our upcoming creative hub in Phnom Penh. Are you available next month?',
+          date: '2026-11-24 09:45',
+          read: true,
+        },
+      ],
+    };
+
+    /* ========================================================================
+       2. STATE STORE & THEME ENGINE (localStorage Persistence)
+       ======================================================================== */
+    let appState = null;
+    let currentView = 'public'; // 'public' | 'admin'
+    let activeFilter = 'All';
+    let activeAdminTab = 'dashboard';
+    let isAdminAuthenticated = false;
+    let mobileMenuOpen = false;
+    let mobileAdminNavOpen = false;
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          return deepClone(DEFAULT_STATE);
+        }
+        const parsed = JSON.parse(raw);
+        // Merge safely with defaults so any missing fields are preserved
+        return {
+          theme: { ...deepClone(DEFAULT_STATE.theme), ...(parsed.theme || {}) },
+          profile: {
+            ...deepClone(DEFAULT_STATE.profile),
+            ...(parsed.profile || {}),
+            socials: {
+              ...deepClone(DEFAULT_STATE.profile.socials),
+              ...((parsed.profile && parsed.profile.socials) || {}),
+            },
+            stats: (parsed.profile && Array.isArray(parsed.profile.stats) && parsed.profile.stats.length)
+              ? parsed.profile.stats
+              : deepClone(DEFAULT_STATE.profile.stats),
+          },
+          skills: Array.isArray(parsed.skills) ? parsed.skills : deepClone(DEFAULT_STATE.skills),
+          services: Array.isArray(parsed.services) ? parsed.services : deepClone(DEFAULT_STATE.services),
+          projects: Array.isArray(parsed.projects) ? parsed.projects : deepClone(DEFAULT_STATE.projects),
+          messages: Array.isArray(parsed.messages) ? parsed.messages : deepClone(DEFAULT_STATE.messages),
+        };
+      } catch (err) {
+        console.warn('Could not load saved state, using defaults:', err);
+        return deepClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(toastMessage = 'Changes saved to live site') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        if (toastMessage) showToast(toastMessage, 'success');
+      } catch (err) {
+        console.error('Storage error:', err);
+        showToast('Storage quota reached. Try using smaller images or presets.', 'error');
+      }
+    }
+
+    // Compute optimal foreground text color (#09090B or #FFFFFF) for any accent hex
+    function getContrastColor(hex) {
+      if (!hex || typeof hex !== 'string') return '#09090B';
+      const clean = hex.replace('#', '');
+      if (clean.length !== 6) return '#09090B';
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+      return luminance > 0.56 ? '#09090B' : '#FFFFFF';
+    }
+
+    function hexToRgba(hex, alpha = 0.24) {
+      const clean = (hex || '#CCFF00').replace('#', '');
+      if (clean.length !== 6) return `rgba(204, 255, 0, ${alpha})`;
+      const r = parseInt(clean.substring(0, 2), 16);
+      const g = parseInt(clean.substring(2, 4), 16);
+      const b = parseInt(clean.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function applyTheme() {
+      const root = document.documentElement;
+      const { mode, accent, displayFont } = appState.theme;
+      root.setAttribute('data-theme', mode === 'light' ? 'light' : 'dark');
+      root.style.setProperty('--accent', accent || '#CCFF00');
+      root.style.setProperty('--accent-fg', getContrastColor(accent || '#CCFF00'));
+      root.style.setProperty('--accent-glow', hexToRgba(accent || '#CCFF00', 0.28));
+      root.style.setProperty('--font-display', `'${displayFont || 'Syne'}'`);
+      document.title = `${appState.profile.name} — ${appState.profile.role}`;
+    }
+
+    /* ========================================================================
+       3. UI HELPERS (Sanitization, Toasts, Confirm Modal, Clipboard, Video)
+       ======================================================================== */
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const el = document.createElement('div');
+      const iconName = type === 'error' ? 'alert-circle' : type === 'info' ? 'info' : 'check-circle-2';
+      const iconColor = type === 'error' ? 'text-red-400' : type === 'info' ? 'text-sky-400' : 'accent-text';
+
+      el.className = 'pointer-events-auto glass-panel rounded-xl px-4 py-3 shadow-2xl flex items-center gap-3 border border-strong modal-animate';
+      el.innerHTML = `
+        <i data-lucide="${iconName}" class="w-5 h-5 shrink-0 ${iconColor}"></i>
+        <span class="text-sm font-medium text-primary leading-snug">${escapeHtml(message)}</span>
+      `;
+      container.appendChild(el);
+      if (window.lucide) lucide.createIcons({ nodes: [el] });
+
+      setTimeout(() => {
+        el.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 260);
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text, label = 'Copied to clipboard') {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(label, 'success');
+      } catch (err) {
+        showToast('Could not copy text', 'error');
+      }
+    }
+
+    function openConfirmDialog({ title, message, confirmLabel = 'Confirm', danger = true, onConfirm }) {
+      const root = document.getElementById('modal-root');
+      const wrapper = document.createElement('div');
+      wrapper.className = 'fixed inset-0 z-[90] flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm';
+      wrapper.innerHTML = `
+        <div class="bg-surface border border-strong rounded-2xl max-w-md w-full p-6 shadow-2xl modal-animate">
+          <div class="flex items-start gap-3.5 mb-4">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${danger ? 'bg-red-500/15 text-red-400' : 'accent-bg'}">
+              <i data-lucide="${danger ? 'alert-triangle' : 'help-circle'}" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-lg text-primary">${escapeHtml(title)}</h3>
+              <p class="text-sm text-secondary mt-1 leading-relaxed">${escapeHtml(message)}</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 mt-6">
+            <button type="button" data-action="cancel" class="btn-outline px-4 py-2 rounded-xl text-sm font-medium">Cancel</button>
+            <button type="button" data-action="confirm" class="px-4 py-2 rounded-xl text-sm font-semibold transition ${danger ? 'bg-red-500 hover:bg-red-600 text-white' : 'btn-accent'}">${escapeHtml(confirmLabel)}</button>
+          </div>
+        </div>
+      `;
+      wrapper.addEventListener('click', (e) => {
+        if (e.target === wrapper || e.target.closest('[data-action="cancel"]')) {
+          wrapper.remove();
+        } else if (e.target.closest('[data-action="confirm"]')) {
+          wrapper.remove();
+          if (typeof onConfirm === 'function') onConfirm();
+        }
+      });
+      root.appendChild(wrapper);
+      if (window.lucide) lucide.createIcons({ nodes: [wrapper] });
+    }
+
+    // Parse YouTube, Vimeo, or direct MP4/WebM URL into an embeddable player markup
+    function renderVideoEmbed(url) {
+      if (!url || !url.trim()) return null;
+      const cleanUrl = url.trim();
+
+      // YouTube patterns
+      const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return `
+          <iframe
+            src="https://www.youtube.com/embed/${ytMatch[1]}?autoplay=1&rel=0"
+            class="w-full h-full rounded-xl"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+      }
+
+      // Vimeo pattern
+      const vimeoMatch = cleanUrl.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch) {
+        return `
+          <iframe
+            src="https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1&title=0&byline=0&portrait=0"
+            class="w-full h-full rounded-xl"
+            frameborder="0"
+            allow="autoplay; fullscreen; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        `;
+      }
+
+      // Direct MP4 / WebM / OGG
+      if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(cleanUrl) || cleanUrl.startsWith('blob:')) {
+        return `
+          <video src="${escapeHtml(cleanUrl)}" controls autoplay loop playsinline class="w-full h-full object-cover rounded-xl bg-black"></video>
+        `;
+      }
+
+      return null;
+    }
+
+    // Compress uploaded image via HTML5 Canvas so localStorage stays fast and clean
+    function compressImageFile(file, maxWidth = 1100, quality = 0.8) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Please select a valid image file.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Failed to read image file.'));
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Failed to decode image.'));
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            try {
+              const dataUrl = canvas.toDataURL('image/jpeg', quality);
+              resolve(dataUrl);
+            } catch (err) {
+              reject(err);
+            }
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ========================================================================
+       4. GENERATIVE ART & MOTION CANVAS ENGINE (Zero Broken Images!)
+       ======================================================================== */
+    const AnimationManager = {
+      loops: new Map(),
+
+      stopAll() {
+        for (const entry of this.loops.values()) {
+          cancelAnimationFrame(entry.rafId);
+          if (entry.observer) entry.observer.disconnect();
+        }
+        this.loops.clear();
+      },
+
+      stop(id) {
+        const entry = this.loops.get(id);
+        if (entry) {
+          cancelAnimationFrame(entry.rafId);
+          if (entry.observer) entry.observer.disconnect();
+          this.loops.delete(id);
+        }
+      },
+
+      register(id, canvas, drawFn) {
+        this.stop(id);
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const state = { rafId: 0, width: 0, height: 0, start: performance.now(), observer: null };
+
+        const resize = () => {
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          state.width = Math.max(1, Math.floor(rect.width));
+          state.height = Math.max(1, Math.floor(rect.height));
+          canvas.width = Math.floor(state.width * dpr);
+          canvas.height = Math.floor(state.height * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        };
+
+        resize();
+        if (window.ResizeObserver) {
+          state.observer = new ResizeObserver(resize);
+          state.observer.observe(canvas);
+        }
+
+        const tick = (now) => {
+          if (!document.body.contains(canvas)) {
+            this.stop(id);
+            return;
+          }
+          const t = (now - state.start) / 1000;
+          drawFn(ctx, state.width, state.height, t);
+          state.rafId = requestAnimationFrame(tick);
+        };
+
+        state.rafId = requestAnimationFrame(tick);
+        this.loops.set(id, state);
+      },
+    };
+
+    // Static Award-Winning Editorial SVG Cover Generator
+    function generatePresetSVG(presetId, accent) {
+      const acc = accent || '#CCFF00';
+      if (presetId === 'vortex-brand') {
+        return `
+          <svg viewBox="0 0 800 560" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="vg1" cx="50%" cy="48%" r="55%">
+                <stop offset="0%" stop-color="${acc}" stop-opacity="0.28" />
+                <stop offset="100%" stop-color="#0B0B0F" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <rect width="800" height="560" fill="#0B0B0F"/>
+            <rect width="800" height="560" fill="url(#vg1)"/>
+            <!-- Architectural Grid -->
+            <g stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1">
+              <line x1="80" y1="0" x2="80" y2="560"/>
+              <line x1="400" y1="0" x2="400" y2="560"/>
+              <line x1="720" y1="0" x2="720" y2="560"/>
+              <line x1="0" y1="90" x2="800" y2="90"/>
+              <line x1="0" y1="280" x2="800" y2="280"/>
+              <line x1="0" y1="470" x2="800" y2="470"/>
+            </g>
+            <!-- Concentric Vortex Brand Mark -->
+            <g transform="translate(400, 265)">
+              <circle r="158" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <circle r="126" fill="none" stroke="${acc}" stroke-width="12" stroke-dasharray="180 42" transform="rotate(-24)"/>
+              <circle r="92" fill="none" stroke="#FAFAFA" stroke-width="16" stroke-dasharray="140 50" transform="rotate(35)"/>
+              <circle r="56" fill="none" stroke="${acc}" stroke-width="10" stroke-dasharray="95 30" transform="rotate(140)"/>
+              <circle r="22" fill="#FAFAFA"/>
+              <circle r="8" fill="#0B0B0F"/>
+            </g>
+            <!-- Editorial Brand System Labels -->
+            <text x="44" y="58" fill="#FAFAFA" font-family="Space Grotesk, sans-serif" font-size="15" font-weight="700" letter-spacing="4">VORTEX AUDIO LABS</text>
+            <text x="756" y="58" text-anchor="end" fill="${acc}" font-family="Space Grotesk, sans-serif" font-size="13" letter-spacing="2">ID / SYS — 01</text>
+            <!-- Color Swatch Cards -->
+            <g transform="translate(44, 488)">
+              <rect width="54" height="32" rx="6" fill="${acc}"/>
+              <rect x="64" width="54" height="32" rx="6" fill="#FAFAFA"/>
+              <rect x="128" width="54" height="32" rx="6" fill="#27272A" stroke="#52525B"/>
+              <text x="200" y="21" fill="#A1A1AA" font-family="Space Grotesk, sans-serif" font-size="12" letter-spacing="2">MODULAR ACOUSTIC IDENTITY</text>
+            </g>
+            <text x="756" y="510" text-anchor="end" fill="#FAFAFA" font-family="Syne, sans-serif" font-size="28" font-weight="800">Aa</text>
+          </svg>
+        `;
+      }
+
+      if (presetId === 'solstice-poster') {
+        return `
+          <svg viewBox="0 0 800 560" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="solBg" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#19101C"/>
+                <stop offset="55%" stop-color="#110E18"/>
+                <stop offset="100%" stop-color="#09090B"/>
+              </linearGradient>
+              <linearGradient id="solSun" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="${acc}"/>
+                <stop offset="55%" stop-color="#FF5C35"/>
+                <stop offset="100%" stop-color="#A855F7"/>
+              </linearGradient>
+            </defs>
+            <rect width="800" height="560" fill="url(#solBg)"/>
+            <!-- Rising Solar Orb with Horizontal Poster Cuts -->
+            <circle cx="520" cy="275" r="170" fill="url(#solSun)"/>
+            <g fill="#110E18">
+              <rect x="330" y="310" width="380" height="8"/>
+              <rect x="330" y="332" width="380" height="12"/>
+              <rect x="330" y="360" width="380" height="16"/>
+              <rect x="330" y="394" width="380" height="22"/>
+            </g>
+            <!-- Brutalist Stacked Typography -->
+            <text x="48" y="135" fill="#FAFAFA" font-family="Syne, sans-serif" font-size="88" font-weight="800" letter-spacing="-3">SOL</text>
+            <text x="48" y="218" fill="${acc}" font-family="Syne, sans-serif" font-size="88" font-weight="800" letter-spacing="-3">STICE</text>
+            <text x="52" y="264" fill="#E4E4E7" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600" letter-spacing="6">PHNOM PENH • LIVE</text>
+            <!-- Sound Frequency Bars -->
+            <g transform="translate(52, 320)" fill="${acc}">
+              <rect x="0" y="45" width="10" height="55" rx="5"/>
+              <rect x="18" y="20" width="10" height="80" rx="5"/>
+              <rect x="36" y="0" width="10" height="100" rx="5"/>
+              <rect x="54" y="32" width="10" height="68" rx="5"/>
+              <rect x="72" y="12" width="10" height="88" rx="5"/>
+              <rect x="90" y="50" width="10" height="50" rx="5"/>
+              <rect x="108" y="24" width="10" height="76" rx="5"/>
+              <rect x="126" y="40" width="10" height="60" rx="5"/>
+            </g>
+            <!-- Footer Metadata -->
+            <line x1="48" y1="472" x2="752" y2="472" stroke="#FFFFFF" stroke-opacity="0.2"/>
+            <text x="48" y="508" fill="#A1A1AA" font-family="Space Grotesk, sans-serif" font-size="14" letter-spacing="2">DEC 21 — 23 / 3 STAGES / ELECTRONIC &amp; INDIE</text>
+            <text x="752" y="508" text-anchor="end" fill="${acc}" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700">EDITION 05</text>
+          </svg>
+        `;
+      }
+
+      // Default: editorial-swiss
+      return `
+        <svg viewBox="0 0 800 560" class="w-full h-full object-cover block" xmlns="http://www.w3.org/2000/svg">
+          <rect width="800" height="560" fill="#101014"/>
+          <rect x="44" y="44" width="330" height="472" rx="14" fill="${acc}"/>
+          <circle cx="585" cy="215" r="135" fill="none" stroke="#FAFAFA" stroke-width="24"/>
+          <circle cx="585" cy="215" r="65" fill="#FAFAFA"/>
+          <text x="74" y="140" fill="#09090B" font-family="Syne, sans-serif" font-size="68" font-weight="800">FORM</text>
+          <text x="74" y="206" fill="#09090B" font-family="Syne, sans-serif" font-size="68" font-weight="800">&amp;GRID</text>
+          <line x1="74" y1="242" x2="340" y2="242" stroke="#09090B" stroke-width="3"/>
+          <text x="74" y="476" fill="#09090B" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" letter-spacing="3">SWISS SYSTEM 2026</text>
+          <rect x="424" y="394" width="332" height="122" rx="14" fill="#1B1B22" stroke="#2F2F3A"/>
+          <text x="454" y="444" fill="#FAFAFA" font-family="Space Grotesk, sans-serif" font-size="18" font-weight="600">Editorial Architecture</text>
+          <text x="454" y="476" fill="#A1A1AA" font-family="Inter, sans-serif" font-size="14">Modular typography &amp; print precision</text>
+        </svg>
+      `;
+    }
+
+    // Animated Canvas Preset Renderer
+    function drawAnimatedPreset(presetId, ctx, w, h, t) {
+      const accent = appState.theme.accent || '#CCFF00';
+
+      if (presetId === 'kinetic-type') {
+        ctx.fillStyle = '#09090D';
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle animated grid
+        ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+        ctx.lineWidth = 1;
+        const step = Math.max(28, Math.floor(w / 14));
+        const offset = (t * 18) % step;
+        for (let x = offset; x < w; x += step) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 0; y < h; y += step) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
+
+        // Orbiting Accent Ring
+        ctx.save();
+        ctx.translate(w * 0.5, h * 0.5);
+        ctx.rotate(t * 0.45);
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = Math.max(2, w * 0.005);
+        ctx.setLineDash([w * 0.14, w * 0.06]);
+        ctx.beginPath();
+        ctx.arc(0, 0, Math.min(w, h) * 0.34, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        // Kinetic Scrolling Type Rows
+        const words = ['KINETIC MOTION', 'FRAME BY FRAME', 'SHOWREEL 2026'];
+        const fontSize = Math.max(22, Math.min(54, w * 0.095));
+        ctx.font = `800 ${fontSize}px Syne, sans-serif`;
+        ctx.textBaseline = 'middle';
+
+        words.forEach((word, idx) => {
+          const y = h * (0.27 + idx * 0.23);
+          const dir = idx % 2 === 0 ? 1 : -1;
+          const shift = Math.sin(t * 1.15 + idx * 1.3) * (w * 0.11) * dir;
+          ctx.save();
+          if (idx === 1) {
+            ctx.fillStyle = accent;
+            ctx.fillText(word, w * 0.5 - ctx.measureText(word).width * 0.5 + shift, y);
+          } else {
+            ctx.strokeStyle = 'rgba(250,250,250,0.82)';
+            ctx.lineWidth = 1.5;
+            ctx.strokeText(word, w * 0.5 - ctx.measureText(word).width * 0.5 + shift, y);
+          }
+          ctx.restore();
+        });
+
+        // Live Timecode Badge
+        const frame = String(Math.floor((t * 24) % 24)).padStart(2, '0');
+        const sec = String(Math.floor(t % 60)).padStart(2, '0');
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = `600 ${Math.max(10, w * 0.022)}px "Space Grotesk", monospace`;
+        ctx.fillText(`REC • 00:${sec}:${frame} / 24FPS`, 18, h - 18);
+        return;
+      }
+
+      if (presetId === 'chroma-3d') {
+        // Deep studio gradient
+        const bg = ctx.createLinearGradient(0, 0, w, h);
+        bg.addColorStop(0, '#090912');
+        bg.addColorStop(0.5, '#130D24');
+        bg.addColorStop(1, '#080B10');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Volumetric Chroma Orbs
+        const cx = w * 0.5;
+        const cy = h * 0.5;
+        const baseR = Math.min(w, h) * 0.24;
+
+        for (let i = 0; i < 4; i++) {
+          const angle = t * (0.7 + i * 0.18) + (i * Math.PI) / 2;
+          const ox = cx + Math.cos(angle) * baseR * 0.85;
+          const oy = cy + Math.sin(angle * 1.3) * baseR * 0.45;
+          const r = baseR * (0.62 + 0.18 * Math.sin(t * 2 + i));
+          const colors = [accent, '#00E5FF', '#A855F7', '#FF4D8D'];
+          const g = ctx.createRadialGradient(ox - r * 0.3, oy - r * 0.3, r * 0.08, ox, oy, r);
+          g.addColorStop(0, 'rgba(255,255,255,0.92)');
+          g.addColorStop(0.35, colors[i]);
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalCompositeOperation = 'screen';
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(ox, oy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalCompositeOperation = 'source-over';
+
+        // Glassmorphic Refractive Torus Rings
+        ctx.save();
+        ctx.translate(cx, cy);
+        for (let rIdx = 0; rIdx < 3; rIdx++) {
+          ctx.rotate(t * 0.25 * (rIdx % 2 === 0 ? 1 : -1));
+          ctx.strokeStyle = rIdx === 0 ? 'rgba(255,255,255,0.45)' : hexToRgba(accent, 0.5);
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, baseR * (1.2 + rIdx * 0.22), baseR * (0.48 + rIdx * 0.14), rIdx * 0.8, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.font = `600 ${Math.max(10, w * 0.024)}px "Space Grotesk", sans-serif`;
+        ctx.fillText('CHROMA OPTICS / 3D LOOKDEV', 18, h - 18);
+        return;
+      }
+
+      if (presetId === 'pulse-ui') {
+        ctx.fillStyle = '#0B0D14';
+        ctx.fillRect(0, 0, w, h);
+
+        // Ambient Corner Glow
+        const glow = ctx.createRadialGradient(w * 0.8, h * 0.2, 10, w * 0.8, h * 0.2, w * 0.65);
+        glow.addColorStop(0, hexToRgba(accent, 0.22));
+        glow.addColorStop(1, 'rgba(11,13,20,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, w, h);
+
+        // Floating UI Cards
+        const pad = w * 0.08;
+        const cardW = w - pad * 2;
+        const cardH = h * 0.56;
+        const floatY = Math.sin(t * 1.8) * 6;
+        const cy = h * 0.22 + floatY;
+
+        ctx.fillStyle = 'rgba(24, 26, 36, 0.9)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.14)';
+        ctx.lineWidth = 1.5;
+        roundRect(ctx, pad, cy, cardW, cardH, 16);
+        ctx.fill();
+        ctx.stroke();
+
+        // Animated Bezier Easing Curve / Waveform inside card
+        ctx.beginPath();
+        const waveX0 = pad + cardW * 0.08;
+        const waveW = cardW * 0.84;
+        const waveBaseY = cy + cardH * 0.68;
+        for (let i = 0; i <= 50; i++) {
+          const p = i / 50;
+          const x = waveX0 + p * waveW;
+          const y = waveBaseY - Math.sin(p * Math.PI * 2.5 + t * 2.6) * (cardH * 0.22) * Math.sin(p * Math.PI);
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.strokeStyle = accent;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Animated Spring Toggle Pill
+        const pillW = Math.max(44, cardW * 0.16);
+        const pillH = Math.max(22, cardH * 0.16);
+        const pillX = pad + cardW - pillW - cardW * 0.08;
+        const pillY = cy + cardH * 0.14;
+        const togglePhase = (Math.sin(t * 2.2) + 1) / 2;
+        ctx.fillStyle = togglePhase > 0.5 ? accent : '#2D3040';
+        roundRect(ctx, pillX, pillY, pillW, pillH, pillH / 2);
+        ctx.fill();
+
+        const knobR = pillH * 0.36;
+        const knobX = pillX + pillH * 0.5 + togglePhase * (pillW - pillH);
+        ctx.fillStyle = togglePhase > 0.5 ? '#09090B' : '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(knobX, pillY + pillH / 2, knobR, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Card Text
+        ctx.fillStyle = '#FAFAFA';
+        ctx.font = `700 ${Math.max(13, w * 0.04)}px "Space Grotesk", sans-serif`;
+        ctx.fillText('SPRING PHYSICS', pad + cardW * 0.08, cy + cardH * 0.25);
+        ctx.fillStyle = '#A1A1AA';
+        ctx.font = `500 ${Math.max(10, w * 0.025)}px Inter, sans-serif`;
+        ctx.fillText(`cubic-bezier(0.22, 1, 0.36, 1) • ${(togglePhase * 100).toFixed(0)}%`, pad + cardW * 0.08, cy + cardH * 0.38);
+        return;
+      }
+
+      if (presetId === 'lumina-arch') {
+        // Dusk architectural sky
+        const sky = ctx.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#0C1220');
+        sky.addColorStop(0.55, '#1D2234');
+        sky.addColorStop(0.62, '#2B2430');
+        sky.addColorStop(1, '#090B12');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, w, h);
+
+        // Sweeping Volumetric Sunbeam
+        const beamX = w * (0.28 + Math.sin(t * 0.45) * 0.12);
+        const beam = ctx.createLinearGradient(beamX, 0, w * 0.65, h * 0.65);
+        beam.addColorStop(0, hexToRgba(accent, 0.35));
+        beam.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = beam;
+        ctx.beginPath();
+        ctx.moveTo(beamX - w * 0.08, 0);
+        ctx.lineTo(beamX + w * 0.16, 0);
+        ctx.lineTo(w * 0.88, h * 0.65);
+        ctx.lineTo(w * 0.35, h * 0.65);
+        ctx.closePath();
+        ctx.fill();
+
+        // Minimalist Brutalist Pavilion Silhouette
+        const horizon = h * 0.64;
+        ctx.fillStyle = '#14161F';
+        ctx.fillRect(w * 0.16, horizon - h * 0.28, w * 0.68, h * 0.28);
+        // Cantilever Roof
+        ctx.fillStyle = '#232736';
+        ctx.fillRect(w * 0.1, horizon - h * 0.31, w * 0.8, h * 0.055);
+        // Warm Interior Glass Glow
+        const winGlow = ctx.createLinearGradient(0, horizon - h * 0.24, 0, horizon);
+        winGlow.addColorStop(0, hexToRgba(accent, 0.85));
+        winGlow.addColorStop(1, '#FF9E44');
+        ctx.fillStyle = winGlow;
+        ctx.fillRect(w * 0.24, horizon - h * 0.21, w * 0.22, h * 0.21);
+        ctx.fillRect(w * 0.52, horizon - h * 0.21, w * 0.24, h * 0.21);
+        // Columns
+        ctx.fillStyle = '#0D0F16';
+        ctx.fillRect(w * 0.34, horizon - h * 0.26, w * 0.025, h * 0.26);
+        ctx.fillRect(w * 0.63, horizon - h * 0.26, w * 0.025, h * 0.26);
+
+        // Shimmering Water Reflections
+        ctx.fillStyle = '#0A0D16';
+        ctx.fillRect(0, horizon, w, h - horizon);
+        for (let i = 0; i < 16; i++) {
+          const ry = horizon + 6 + i * ((h - horizon) / 16);
+          const wave = Math.sin(t * 2.2 + i * 0.7) * 14;
+          ctx.fillStyle = i % 2 === 0 ? hexToRgba(accent, Math.max(0.06, 0.34 - i * 0.02)) : 'rgba(255,158,68,0.16)';
+          ctx.fillRect(w * 0.22 + wave, ry, w * 0.54, 2.5);
+        }
+
+        ctx.fillStyle = 'rgba(255,255,255,0.72)';
+        ctx.font = `600 ${Math.max(10, w * 0.022)}px "Space Grotesk", sans-serif`;
+        ctx.fillText('LUMINA PAVILION / D5 ARCHVIZ', 18, h - 16);
+        return;
+      }
+
+      // neon-grid (bonus animated preset)
+      ctx.fillStyle = '#07070C';
+      ctx.fillRect(0, 0, w, h);
+      const hz = h * 0.48;
+      // Perspective wireframe grid
+      ctx.strokeStyle = hexToRgba(accent, 0.45);
+      ctx.lineWidth = 1.2;
+      for (let i = -8; i <= 8; i++) {
+        ctx.beginPath();
+        ctx.moveTo(w * 0.5 + i * (w * 0.04), hz);
+        ctx.lineTo(w * 0.5 + i * (w * 0.16), h);
+        ctx.stroke();
+      }
+      for (let j = 0; j < 10; j++) {
+        const prog = ((j / 10) + (t * 0.35)) % 1;
+        const y = hz + Math.pow(prog, 2.1) * (h - hz);
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(w, y);
+        ctx.stroke();
+      }
+      // Floating Wireframe Diamond
+      ctx.save();
+      ctx.translate(w * 0.5, hz * 0.58 + Math.sin(t * 2) * 8);
+      ctx.rotate(Math.sin(t * 0.8) * 0.2);
+      const s = Math.min(w, h) * 0.18;
+      ctx.strokeStyle = '#FAFAFA';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, -s); ctx.lineTo(s, 0); ctx.lineTo(0, s); ctx.lineTo(-s, 0); ctx.closePath();
+      ctx.stroke();
+      ctx.strokeStyle = accent;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.6); ctx.lineTo(s * 0.6, 0); ctx.lineTo(0, s * 0.6); ctx.lineTo(-s * 0.6, 0); ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function roundRect(ctx, x, y, width, height, radius) {
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.lineTo(x + width - radius, y);
+      ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+      ctx.lineTo(x + width, y + height - radius);
+      ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+      ctx.lineTo(x + radius, y + height);
+      ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+      ctx.lineTo(x, y + radius);
+      ctx.quadraticCurveTo(x, y, x + radius, y);
+      ctx.closePath();
+    }
+
+    // Renders the cover media HTML for any project card or modal
+    function renderProjectMediaHTML(project, canvasIdPrefix = 'proj-canvas') {
+      const mode = project.coverMode || 'preset';
+      const fallbackUrl = `https://placehold.co/800x560/121217/FAFAFA?text=${encodeURIComponent(project.title || 'Design Work')}`;
+
+      if ((mode === 'upload' || mode === 'url') && project.coverImage) {
+        return `
+          <img
+            src="${escapeHtml(project.coverImage)}"
+            alt="${escapeHtml(project.title)}"
+            class="card-media w-full h-full object-cover block"
+            onerror="this.onerror=null;this.src='${fallbackUrl}';"
+          />
+        `;
+      }
+
+      const preset = ART_PRESETS.find((p) => p.id === project.coverPreset) || ART_PRESETS[0];
+      if (preset.animated) {
+        return `<canvas id="${canvasIdPrefix}-${project.id}" data-preset="${preset.id}" class="kinetic-canvas card-media"></canvas>`;
+      }
+
+      return `<div class="card-media w-full h-full">${generatePresetSVG(preset.id, appState.theme.accent)}</div>`;
+    }
+
+    // Boot all animated canvases currently mounted in the DOM
+    function mountVisibleCanvases() {
+      // Hero ambient canvas
+      const heroCanvas = document.getElementById('hero-ambient-canvas');
+      if (heroCanvas) {
+        AnimationManager.register('hero-ambient', heroCanvas, (ctx, w, h, t) => {
+          ctx.clearRect(0, 0, w, h);
+          const acc = appState.theme.accent || '#CCFF00';
+          const isLight = appState.theme.mode === 'light';
+          const orbs = [
+            { x: w * 0.22 + Math.sin(t * 0.4) * 60, y: h * 0.35 + Math.cos(t * 0.35) * 40, r: Math.min(w, h) * 0.42, c: hexToRgba(acc, isLight ? 0.16 : 0.14) },
+            { x: w * 0.78 + Math.cos(t * 0.3) * 55, y: h * 0.62 + Math.sin(t * 0.45) * 45, r: Math.min(w, h) * 0.36, c: isLight ? 'rgba(99,102,241,0.1)' : 'rgba(139,92,246,0.12)' },
+          ];
+          orbs.forEach((o) => {
+            const g = ctx.createRadialGradient(o.x, o.y, 10, o.x, o.y, o.r);
+            g.addColorStop(0, o.c);
+            g.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = g;
+            ctx.fillRect(0, 0, w, h);
+          });
+        });
+      }
+
+      // Showreel preview banner canvas
+      const reelBannerCanvas = document.getElementById('showreel-banner-canvas');
+      if (reelBannerCanvas) {
+        AnimationManager.register('showreel-banner', reelBannerCanvas, (ctx, w, h, t) => {
+          drawShowreelFrame(ctx, w, h, t, false);
+        });
+      }
+
+      // All project preset canvases
+      document.querySelectorAll('canvas[data-preset]').forEach((canvas) => {
+        const presetId = canvas.getAttribute('data-preset');
+        const id = canvas.id || `canvas-${Math.random()}`;
+        AnimationManager.register(id, canvas, (ctx, w, h, t) => {
+          drawAnimatedPreset(presetId, ctx, w, h, t);
+        });
+      });
+    }
+
+    // High-energy Built-In Kinetic Showreel Canvas Player (4 Chapters)
+    function drawShowreelFrame(ctx, w, h, t, isModal = true) {
+      const acc = appState.theme.accent || '#CCFF00';
+      const loopDuration = 16; // 16s seamless 4-chapter loop
+      const localT = t % loopDuration;
+      const chapter = Math.floor(localT / 4); // 0..3
+
+      if (chapter === 0) {
+        // Chapter 1: Kinetic Typography
+        drawAnimatedPreset('kinetic-type', ctx, w, h, t * 1.25);
+      } else if (chapter === 1) {
+        // Chapter 2: Chroma 3D Optics
+        drawAnimatedPreset('chroma-3d', ctx, w, h, t * 1.3);
+      } else if (chapter === 2) {
+        // Chapter 3: Pulse UI Motion
+        drawAnimatedPreset('pulse-ui', ctx, w, h, t * 1.35);
+      } else {
+        // Chapter 4: Architectural Dusk & Wireframe
+        drawAnimatedPreset('lumina-arch', ctx, w, h, t * 1.2);
+      }
+
+      // Cinema Letterbox Vignette
+      const vig = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.3, w / 2, h / 2, Math.max(w, h) * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(0,0,0,0.48)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, w, h);
+
+      if (isModal) {
+        const chapterNames = [
+          '01 / KINETIC TYPOGRAPHY',
+          '02 / 3D PRODUCT SHADERS',
+          '03 / INTERACTIVE UI MOTION',
+          '04 / ARCHITECTURAL VISUALS',
+        ];
+        // Top HUD Overlay
+        ctx.fillStyle = 'rgba(9,9,11,0.65)';
+        roundRect(ctx, 20, 20, 250, 34, 8);
+        ctx.fill();
+        ctx.fillStyle = acc;
+        ctx.beginPath();
+        ctx.arc(36, 37, 5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FAFAFA';
+        ctx.font = '600 12px "Space Grotesk", sans-serif';
+        ctx.fillText(chapterNames[chapter], 50, 41);
+
+        // Designer Watermark
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.textAlign = 'right';
+        ctx.fillText(`${appState.profile.name.toUpperCase()} — REEL 2026`, w - 22, 41);
+        ctx.textAlign = 'left';
+      }
+    }
+
+    /* ========================================================================
+       5. PUBLIC WEBSITE RENDERER
+       ======================================================================== */
+    function renderPublicSite() {
+      AnimationManager.stopAll();
+      const container = document.getElementById('public-app');
+      const { profile, skills, services, projects } = appState;
+      const categories = ['All', 'Graphic Design', 'Motion Design', '3D & Motion', 'Branding'];
+
+      // Filter logic (Branding also includes brand identity projects cleanly)
+      const filteredProjects = projects.filter((p) => {
+        if (activeFilter === 'All') return true;
+        if (activeFilter === 'Branding') {
+          return (
+            p.category === 'Branding' ||
+            (p.title && p.title.toLowerCase().includes('brand')) ||
+            (p.deliverables && p.deliverables.toLowerCase().includes('brand'))
+          );
+        }
+        return p.category === activeFilter;
+      });
+
+      const marqueeItems = (profile.marqueeText || 'GRAPHIC DESIGN, MOTION GRAPHICS, 3D VISUALS')
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const unreadCount = appState.messages.filter((m) => !m.read).length;
+
+      container.innerHTML = `
+        <!-- ===================== STICKY NAVBAR ===================== -->
+        <header class="sticky top-0 z-40 glass-panel border-b border-subtle">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Title -->
+            <a href="#top" class="flex items-center gap-3 group shrink-0">
+              <div class="w-10 h-10 rounded-xl accent-bg font-display font-extrabold text-sm flex items-center justify-center tracking-tighter group-hover:rotate-6 transition-transform">
+                ${escapeHtml(profile.monogram || profile.name.slice(0, 2).toUpperCase())}
+              </div>
+              <div class="leading-tight">
+                <div class="font-display font-bold text-base sm:text-lg tracking-tight text-primary">${escapeHtml(profile.name)}</div>
+                <div class="text-[11px] font-tech uppercase tracking-widest text-secondary hidden sm:block">${escapeHtml(profile.role)}</div>
+              </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-secondary">
+              <a href="#work" class="hover:text-primary transition-colors">Work</a>
+              <a href="#showreel" class="hover:text-primary transition-colors">Showreel</a>
+              <a href="#services" class="hover:text-primary transition-colors">Services</a>
+              <a href="#about" class="hover:text-primary transition-colors">About</a>
+              <a href="#contact" class="hover:text-primary transition-colors">Contact</a>
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                onclick="toggleQuickTheme()"
+                title="Toggle Dark / Light Theme"
+                class="w-10 h-10 rounded-xl border border-subtle bg-surface bg-surface-hover flex items-center justify-center text-secondary hover:text-primary transition"
+              >
+                <i data-lucide="${appState.theme.mode === 'dark' ? 'sun' : 'moon'}" class="w-4 h-4"></i>
+              </button>
+
+              <button
+                type="button"
+                onclick="openAdminEntry()"
+                class="btn-accent px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2 relative"
+              >
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+                <span>Admin Demo</span>
+                ${unreadCount > 0 ? `<span class="w-2 h-2 rounded-full bg-red-500 ring-2 ring-[var(--accent)]"></span>` : ''}
+              </button>
+
+              <!-- Mobile Hamburger -->
+              <button
+                type="button"
+                onclick="toggleMobileMenu()"
+                class="md:hidden w-10 h-10 rounded-xl border border-subtle bg-surface flex items-center justify-center text-primary"
+                aria-label="Toggle menu"
+              >
+                <i data-lucide="${mobileMenuOpen ? 'x' : 'menu'}" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Mobile Drawer -->
+          <div id="mobile-nav-drawer" class="${mobileMenuOpen ? 'block' : 'hidden'} md:hidden border-t border-subtle bg-surface px-4 py-4 space-y-1">
+            <a href="#work" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-primary hover:bg-[var(--bg-surface-hover)]">Work</a>
+            <a href="#showreel" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-primary hover:bg-[var(--bg-surface-hover)]">Showreel</a>
+            <a href="#services" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-primary hover:bg-[var(--bg-surface-hover)]">Services</a>
+            <a href="#about" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-primary hover:bg-[var(--bg-surface-hover)]">About</a>
+            <a href="#contact" onclick="toggleMobileMenu(false)" class="block px-3 py-2.5 rounded-xl text-sm font-medium text-primary hover:bg-[var(--bg-surface-hover)]">Contact</a>
+          </div>
+        </header>
+
+        <!-- ===================== HERO SECTION ===================== -->
+        <section id="top" class="relative overflow-hidden hero-grid-bg border-b border-subtle">
+          <canvas id="hero-ambient-canvas" class="kinetic-canvas absolute inset-0 pointer-events-none"></canvas>
+
+          <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-16 sm:pt-24 sm:pb-24 lg:pt-28 lg:pb-28">
+            <div class="max-w-4xl">
+              <!-- Availability Pill -->
+              <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-panel border border-strong mb-8">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="ping-slow absolute inline-flex h-full w-full rounded-full accent-bg opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 accent-bg"></span>
+                </span>
+                <span class="text-xs sm:text-sm font-tech font-medium text-primary tracking-wide">${escapeHtml(profile.availability)}</span>
+              </div>
+
+              <!-- Bold Editable Headline -->
+              <h1 class="font-display font-extrabold text-4xl sm:text-6xl lg:text-7xl xl:text-[5.25rem] leading-[1.02] tracking-tight text-primary mb-6">
+                ${escapeHtml(profile.heroHeadline)}
+              </h1>
+
+              <!-- Tagline / Subheadline -->
+              <p class="text-base sm:text-lg lg:text-xl text-secondary max-w-2xl leading-relaxed mb-10">
+                ${escapeHtml(profile.heroSubheadline)}
+              </p>
+
+              <!-- Primary & Secondary CTAs -->
+              <div class="flex flex-wrap items-center gap-3.5 sm:gap-4">
+                <a href="#work" class="btn-accent px-6 sm:px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center gap-2.5">
+                  <span>Explore Work</span>
+                  <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                </a>
+                <button
+                  type="button"
+                  onclick="openShowreelModal()"
+                  class="btn-outline px-6 sm:px-7 py-3.5 rounded-xl font-semibold text-sm sm:text-base inline-flex items-center gap-2.5"
+                >
+                  <span class="w-6 h-6 rounded-full accent-bg flex items-center justify-center">
+                    <i data-lucide="play" class="w-3 h-3 fill-current"></i>
+                  </span>
+                  <span>Watch Showreel</span>
+                </button>
+              </div>
+
+              <!-- Location & Quick Meta -->
+              <div class="mt-12 pt-8 border-t border-subtle flex flex-wrap items-center gap-x-8 gap-y-3 text-xs sm:text-sm font-tech text-secondary">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="map-pin" class="w-4 h-4 accent-text"></i>
+                  <span>${escapeHtml(profile.location)}</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="sparkles" class="w-4 h-4 accent-text"></i>
+                  <span>${projects.length} Featured Works</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <i data-lucide="edit-3" class="w-4 h-4 accent-text"></i>
+                  <span>100% Live-Editable via Admin Demo</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Infinite Kinetic Typography Marquee -->
+          <div class="relative z-10 border-t border-subtle bg-surface/80 backdrop-blur-md py-4">
+            <div class="marquee-wrapper">
+              <div class="marquee-track flex items-center gap-8">
+                ${[...marqueeItems, ...marqueeItems, ...marqueeItems, ...marqueeItems]
+                  .map(
+                    (item) => `
+                  <div class="flex items-center gap-8 shrink-0">
+                    <span class="font-display font-bold text-sm sm:text-base tracking-widest uppercase text-primary">${escapeHtml(item)}</span>
+                    <span class="w-2 h-2 rounded-full accent-bg"></span>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== INTERACTIVE SHOWREEL BANNER ===================== -->
+        <section id="showreel" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-20 pb-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-tech uppercase tracking-[0.2em] accent-text font-semibold">Featured Motion Reel</span>
+              <h2 class="font-display font-bold text-2xl sm:text-4xl text-primary mt-1.5">${escapeHtml(profile.showreelTitle)}</h2>
+            </div>
+            <p class="text-sm text-secondary max-w-md">${escapeHtml(profile.showreelSubtitle)}</p>
+          </div>
+
+          <div
+            onclick="openShowreelModal()"
+            role="button"
+            tabindex="0"
+            class="group relative w-full aspect-[16/9] sm:aspect-[21/9] rounded-3xl overflow-hidden border border-strong cursor-pointer shadow-2xl"
+          >
+            <canvas id="showreel-banner-canvas" class="kinetic-canvas transition-transform duration-700 group-hover:scale-105"></canvas>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/20 flex flex-col justify-between p-5 sm:p-8">
+              <div class="flex items-center justify-between">
+                <span class="px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-tech tracking-widest uppercase text-white flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full accent-bg"></span>
+                  ${profile.showreelUrl ? 'Custom Video Reel' : 'Interactive 60FPS Kinetic Reel'}
+                </span>
+                <span class="px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-[11px] font-tech text-white/80">01:30 • 4K</span>
+              </div>
+
+              <div class="flex items-center justify-center my-auto">
+                <div class="w-16 h-16 sm:w-24 sm:h-24 rounded-full accent-bg flex items-center justify-center shadow-2xl group-hover:scale-110 transition-transform duration-300">
+                  <i data-lucide="play" class="w-7 h-7 sm:w-10 sm:h-10 fill-current ml-1"></i>
+                </div>
+              </div>
+
+              <div class="flex items-end justify-between gap-4">
+                <div>
+                  <div class="text-white font-display font-bold text-lg sm:text-2xl">Click to Launch Full Showreel</div>
+                  <div class="text-white/70 text-xs sm:text-sm font-tech">Motion Graphics • 3D Direction • Typography</div>
+                </div>
+                <div class="hidden sm:flex items-center gap-2 text-xs font-tech uppercase tracking-wider text-white/80 group-hover:text-[var(--accent)] transition-colors">
+                  <span>Open Theater</span>
+                  <i data-lucide="maximize-2" class="w-4 h-4"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== FILTERABLE PORTFOLIO GRID ===================== -->
+        <section id="work" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20">
+          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+            <div>
+              <span class="text-xs font-tech uppercase tracking-[0.2em] accent-text font-semibold">Selected Works</span>
+              <h2 class="font-display font-bold text-3xl sm:text-5xl text-primary mt-2">Portfolio Archive</h2>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2">
+              ${categories
+                .map((cat) => {
+                  const isActive = activeFilter === cat;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setPortfolioFilter('${escapeHtml(cat)}')"
+                      class="px-4 py-2 rounded-xl text-xs sm:text-sm font-tech font-medium transition ${
+                        isActive
+                          ? 'accent-bg font-semibold shadow-lg'
+                          : 'bg-surface border border-subtle text-secondary hover:text-primary hover:border-strong'
+                      }"
+                    >
+                      ${escapeHtml(cat)}
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+
+          ${
+            filteredProjects.length === 0
+              ? `
+            <div class="rounded-3xl bg-surface border border-subtle p-12 text-center">
+              <i data-lucide="folder-open" class="w-10 h-10 text-muted mx-auto mb-3"></i>
+              <h3 class="font-display font-bold text-xl text-primary">No projects in "${escapeHtml(activeFilter)}" yet</h3>
+              <p class="text-sm text-secondary mt-1 mb-5">Add a new project to this category anytime via the Admin Demo.</p>
+              <button type="button" onclick="setPortfolioFilter('All')" class="btn-outline px-4 py-2 rounded-xl text-sm font-medium">View All Works</button>
+            </div>
+          `
+              : `
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+              ${filteredProjects
+                .map((project) => {
+                  const isMotion = project.category === 'Motion Design' || project.category === '3D & Motion' || !!project.videoUrl;
+                  return `
+                    <article
+                      onclick="openCaseStudyModal('${escapeHtml(project.id)}')"
+                      class="project-card rounded-3xl overflow-hidden cursor-pointer flex flex-col group"
+                    >
+                      <!-- Artwork Thumbnail -->
+                      <div class="relative aspect-[16/11] w-full overflow-hidden bg-[#0B0B0F] border-b border-subtle">
+                        ${renderProjectMediaHTML(project, 'grid-canvas')}
+
+                        <!-- Floating Top Badges -->
+                        <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2 pointer-events-none">
+                          <span class="px-3 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[11px] font-tech font-medium text-white">
+                            ${escapeHtml(project.category)}
+                          </span>
+                          <div class="flex items-center gap-1.5">
+                            ${
+                              isMotion
+                                ? `<span class="px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-md border border-white/15 text-[10px] font-tech uppercase tracking-wider text-white flex items-center gap-1"><i data-lucide="play" class="w-2.5 h-2.5 fill-current accent-text"></i>Motion</span>`
+                                : ''
+                            }
+                            ${
+                              project.featured
+                                ? `<span class="w-7 h-7 rounded-full accent-bg flex items-center justify-center shadow" title="Featured Work"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></span>`
+                                : ''
+                            }
+                          </div>
+                        </div>
+
+                        <!-- Hover Reveal Overlay -->
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                          <span class="px-4 py-2 rounded-full accent-bg text-xs font-tech font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xl transform translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                            <span>View Case Study</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                          </span>
+                        </div>
+                      </div>
+
+                      <!-- Card Details -->
+                      <div class="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-4">
+                        <div>
+                          <div class="flex items-center justify-between text-xs font-tech text-muted mb-2">
+                            <span>${escapeHtml(project.client)}</span>
+                            <span>${escapeHtml(project.year)}</span>
+                          </div>
+                          <h3 class="font-display font-bold text-xl text-primary group-hover:text-[var(--accent)] transition-colors leading-snug">
+                            ${escapeHtml(project.title)}
+                          </h3>
+                          <p class="text-sm text-secondary mt-2 line-clamp-2 leading-relaxed">
+                            ${escapeHtml(project.description)}
+                          </p>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5 pt-3 border-t border-subtle">
+                          ${(project.tools || [])
+                            .slice(0, 3)
+                            .map(
+                              (tool) => `
+                            <span class="px-2.5 py-1 rounded-lg bg-main border border-subtle text-[11px] font-tech text-secondary">
+                              ${escapeHtml(tool)}
+                            </span>
+                          `
+                            )
+                            .join('')}
+                        </div>
+                      </div>
+                    </article>
+                  `;
+                })
+                .join('')}
+            </div>
+          `
+          }
+        </section>
+
+        <!-- ===================== SERVICES SECTION ===================== -->
+        <section id="services" class="border-t border-subtle bg-surface/40">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="max-w-2xl mb-12">
+              <span class="text-xs font-tech uppercase tracking-[0.2em] accent-text font-semibold">Capabilities</span>
+              <h2 class="font-display font-bold text-3xl sm:text-5xl text-primary mt-2">Creative Services</h2>
+              <p class="text-secondary text-base mt-3">End-to-end visual direction, graphic systems, and motion production tailored for studios, tech products, and cultural launches.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              ${services
+                .map(
+                  (srv, idx) => `
+                <div class="rounded-3xl bg-surface border border-subtle p-6 sm:p-8 hover:border-[var(--accent)] transition-colors flex flex-col justify-between gap-6 group">
+                  <div>
+                    <div class="flex items-center justify-between mb-6">
+                      <div class="w-12 h-12 rounded-2xl bg-main border border-strong flex items-center justify-center accent-text group-hover:scale-105 transition-transform">
+                        <i data-lucide="${escapeHtml(srv.icon || 'sparkles')}" class="w-6 h-6"></i>
+                      </div>
+                      <span class="font-tech text-xs text-muted tracking-widest">0${idx + 1}</span>
+                    </div>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl text-primary mb-3">${escapeHtml(srv.title)}</h3>
+                    <p class="text-sm sm:text-base text-secondary leading-relaxed">${escapeHtml(srv.description)}</p>
+                  </div>
+                  <div class="flex flex-wrap gap-2 pt-4 border-t border-subtle">
+                    ${(srv.tags || [])
+                      .map(
+                        (tag) => `
+                      <span class="px-3 py-1 rounded-full bg-main border border-subtle text-xs font-tech text-secondary">${escapeHtml(tag)}</span>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== ABOUT & TOOL STACK SECTION ===================== -->
+        <section id="about" class="border-t border-subtle">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <!-- Bio Column -->
+              <div class="lg:col-span-7">
+                <span class="text-xs font-tech uppercase tracking-[0.2em] accent-text font-semibold">About The Artist</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-primary mt-2 leading-tight">
+                  ${escapeHtml(profile.aboutTitle)}
+                </h2>
+                <p class="text-secondary text-base sm:text-lg leading-relaxed mt-6">
+                  ${escapeHtml(profile.aboutBio)}
+                </p>
+
+                <!-- Key Metrics -->
+                <div class="grid grid-cols-3 gap-4 mt-10 pt-8 border-t border-subtle">
+                  ${(profile.stats || [])
+                    .map(
+                      (stat) => `
+                    <div>
+                      <div class="font-display font-extrabold text-2xl sm:text-4xl accent-text">${escapeHtml(stat.value)}</div>
+                      <div class="text-xs sm:text-sm font-tech text-secondary mt-1">${escapeHtml(stat.label)}</div>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <!-- Tool Stack & Studio Card -->
+              <div class="lg:col-span-5 space-y-6">
+                <div class="rounded-3xl bg-surface border border-subtle p-6 sm:p-8">
+                  <div class="flex items-center justify-between mb-5">
+                    <h3 class="font-display font-bold text-lg text-primary">Software &amp; Tool Stack</h3>
+                    <i data-lucide="cpu" class="w-5 h-5 accent-text"></i>
+                  </div>
+                  <div class="flex flex-wrap gap-2.5">
+                    ${skills
+                      .map(
+                        (skill) => `
+                      <span class="px-3.5 py-2 rounded-xl bg-main border border-subtle hover:border-[var(--accent)] text-xs sm:text-sm font-tech font-medium text-primary transition-colors cursor-default">
+                        ${escapeHtml(skill)}
+                      </span>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+
+                <div class="rounded-3xl bg-surface border border-subtle p-6 sm:p-8 flex items-center justify-between gap-4">
+                  <div>
+                    <div class="text-xs font-tech uppercase tracking-widest text-muted">Studio Base</div>
+                    <div class="font-display font-bold text-lg text-primary mt-1">${escapeHtml(profile.location)}</div>
+                    <div class="text-xs text-secondary mt-1">Working globally across GMT+7 &amp; international time zones.</div>
+                  </div>
+                  <div class="w-12 h-12 rounded-2xl accent-bg flex items-center justify-center shrink-0">
+                    <i data-lucide="globe" class="w-6 h-6"></i>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== CONTACT SECTION ===================== -->
+        <section id="contact" class="border-t border-subtle bg-surface/40">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+              <!-- Contact Info -->
+              <div class="lg:col-span-5 flex flex-col justify-between gap-8">
+                <div>
+                  <span class="text-xs font-tech uppercase tracking-[0.2em] accent-text font-semibold">Start a Project</span>
+                  <h2 class="font-display font-bold text-3xl sm:text-5xl text-primary mt-2 leading-tight">Let’s create something iconic.</h2>
+                  <p class="text-secondary text-base mt-4 leading-relaxed">
+                    Have a brand launch, 3D product film, or motion graphics campaign in mind? Drop a message—inquiries go directly into the live Admin Inbox.
+                  </p>
+
+                  <!-- Direct Email Copy Card -->
+                  <div class="mt-8 p-5 rounded-2xl bg-surface border border-subtle flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                      <div class="text-xs font-tech uppercase tracking-wider text-muted">Direct Email</div>
+                      <a href="mailto:${escapeHtml(profile.email)}" class="font-tech font-semibold text-base sm:text-lg text-primary hover:text-[var(--accent)] transition-colors truncate block">
+                        ${escapeHtml(profile.email)}
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onclick="copyTextToClipboard('${escapeHtml(profile.email)}', 'Email copied to clipboard')"
+                      class="btn-outline px-3.5 py-2 rounded-xl text-xs font-tech font-medium flex items-center gap-1.5 shrink-0"
+                    >
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+
+                  <div class="mt-4 flex items-center gap-2.5 text-sm text-secondary">
+                    <i data-lucide="map-pin" class="w-4 h-4 accent-text"></i>
+                    <span>${escapeHtml(profile.location)}</span>
+                  </div>
+                </div>
+
+                <!-- Social Links -->
+                <div>
+                  <div class="text-xs font-tech uppercase tracking-widest text-muted mb-3">Connect Elsewhere</div>
+                  <div class="flex flex-wrap gap-2.5">
+                    ${Object.entries(profile.socials || {})
+                      .filter(([, url]) => url && url.trim())
+                      .map(
+                        ([platform, url]) => `
+                      <a
+                        href="${escapeHtml(url)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="px-4 py-2.5 rounded-xl bg-surface border border-subtle hover:border-[var(--accent)] text-xs sm:text-sm font-tech font-medium text-primary capitalize flex items-center gap-2 transition"
+                      >
+                        <span>${escapeHtml(platform)}</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-muted"></i>
+                      </a>
+                    `
+                      )
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Functional Inquiry Form -->
+              <div class="lg:col-span-7">
+                <form id="public-contact-form" onsubmit="handleInquirySubmit(event)" class="rounded-3xl bg-surface border border-subtle p-6 sm:p-8 space-y-5 shadow-xl">
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-2">Your Name *</label>
+                      <input type="text" name="name" required placeholder="Alex Rivera" class="studio-input" />
+                    </div>
+                    <div>
+                      <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-2">Email Address *</label>
+                      <input type="email" name="email" required placeholder="alex@agency.com" class="studio-input" />
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-2">Project Type</label>
+                      <select name="projectType" class="studio-input">
+                        <option value="Motion Graphics & Animation">Motion Graphics &amp; Animation</option>
+                        <option value="Brand & Graphic Design">Brand &amp; Graphic Design</option>
+                        <option value="3D Product Film / ArchViz">3D Product Film / ArchViz</option>
+                        <option value="Full Creative Direction">Full Creative Direction</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-2">Estimated Budget</label>
+                      <select name="budget" class="studio-input">
+                        <option value="$1,000 – $2,500">$1,000 – $2,500</option>
+                        <option value="$2,500 – $5,000">$2,500 – $5,000</option>
+                        <option value="$5,000 – $10,000">$5,000 – $10,000</option>
+                        <option value="$10,000+">$10,000+</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-2">Project Details *</label>
+                    <textarea name="message" rows="4" required placeholder="Tell me about your timeline, goals, and creative vision..." class="studio-input resize-none"></textarea>
+                  </div>
+
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                    <p class="text-xs text-muted flex items-center gap-1.5">
+                      <i data-lucide="inbox" class="w-3.5 h-3.5 accent-text"></i>
+                      <span>Delivered directly to the Admin CMS Inbox</span>
+                    </p>
+                    <button type="submit" class="btn-accent px-7 py-3.5 rounded-xl font-semibold text-sm inline-flex items-center justify-center gap-2">
+                      <span>Send Inquiry</span>
+                      <i data-lucide="send" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== FOOTER ===================== -->
+        <footer class="border-t border-subtle py-10 mt-auto">
+          <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-secondary">
+            <div class="flex items-center gap-2.5">
+              <span class="font-display font-bold text-primary">${escapeHtml(profile.name)}</span>
+              <span>•</span>
+              <span>© ${new Date().getFullYear()} All Rights Reserved</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <button type="button" onclick="openAdminEntry()" class="hover:text-[var(--accent)] transition-colors font-tech flex items-center gap-1.5">
+                <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                <span>Manage Site (Admin Demo)</span>
+              </button>
+              <a href="#top" class="hover:text-primary transition-colors flex items-center gap-1">
+                <span>Top</span>
+                <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </footer>
+      `;
+
+      if (window.lucide) lucide.createIcons();
+      mountVisibleCanvases();
+    }
+
+    function setPortfolioFilter(category) {
+      activeFilter = category;
+      renderPublicSite();
+      const workSection = document.getElementById('work');
+      if (workSection) {
+        const y = workSection.getBoundingClientRect().top + window.scrollY - 84;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
+
+    function toggleMobileMenu(forceState) {
+      mobileMenuOpen = typeof forceState === 'boolean' ? forceState : !mobileMenuOpen;
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (drawer) {
+        drawer.classList.toggle('hidden', !mobileMenuOpen);
+      }
+    }
+
+    function toggleQuickTheme() {
+      appState.theme.mode = appState.theme.mode === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveState(`Switched to ${appState.theme.mode === 'dark' ? 'Dark' : 'Light'} Mode`);
+      if (currentView === 'public') renderPublicSite();
+      else renderAdminApp();
+    }
+
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const form = e.target;
+      const fd = new FormData(form);
+      const now = new Date();
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const newMsg = {
+        id: 'msg-' + Date.now(),
+        name: String(fd.get('name') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        projectType: String(fd.get('projectType') || 'General Inquiry'),
+        budget: String(fd.get('budget') || 'Not specified'),
+        message: String(fd.get('message') || '').trim(),
+        date: dateStr,
+        read: false,
+      };
+
+      appState.messages.unshift(newMsg);
+      saveState('Inquiry sent! Check the Admin Demo Inbox to view it.');
+      form.reset();
+      renderPublicSite();
+    }
+
+    /* ========================================================================
+       6. PUBLIC MODALS: CASE STUDY MODAL & INTERACTIVE SHOWREEL THEATER
+       ======================================================================== */
+    function openCaseStudyModal(projectId) {
+      const project = appState.projects.find((p) => p.id === projectId);
+      if (!project) return;
+
+      const root = document.getElementById('modal-root');
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 z-[70] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto';
+
+      const videoEmbed = renderVideoEmbed(project.videoUrl);
+
+      modal.innerHTML = `
+        <div class="bg-surface border border-strong rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl modal-animate my-auto">
+          <!-- Sticky Header -->
+          <div class="sticky top-0 z-20 glass-panel border-b border-subtle px-5 sm:px-7 py-4 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="px-3 py-1 rounded-full accent-bg text-[11px] font-tech font-bold uppercase tracking-wider shrink-0">${escapeHtml(project.category)}</span>
+              <span class="text-xs font-tech text-muted truncate">${escapeHtml(project.client)} • ${escapeHtml(project.year)}</span>
+            </div>
+            <button type="button" data-close class="w-9 h-9 rounded-xl bg-main border border-subtle hover:border-strong flex items-center justify-center text-primary shrink-0">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- Hero Media / Video Embed -->
+          <div class="p-5 sm:p-7">
+            <div class="w-full aspect-[16/9] rounded-2xl overflow-hidden bg-[#09090D] border border-subtle relative">
+              ${videoEmbed ? videoEmbed : renderProjectMediaHTML(project, 'modal-canvas')}
+            </div>
+
+            <!-- Title & Description -->
+            <div class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-8">
+              <div class="lg:col-span-7">
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-primary leading-tight">${escapeHtml(project.title)}</h2>
+                <p class="text-secondary text-sm sm:text-base leading-relaxed mt-4 whitespace-pre-line">${escapeHtml(project.description)}</p>
+
+                <div class="mt-6">
+                  <div class="text-xs font-tech uppercase tracking-widest text-muted mb-2.5">Tools &amp; Software Used</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${(project.tools || [])
+                      .map((t) => `<span class="px-3 py-1.5 rounded-xl bg-main border border-subtle text-xs font-tech text-primary">${escapeHtml(t)}</span>`)
+                      .join('')}
+                  </div>
+                </div>
+              </div>
+
+              <!-- Meta Specs Sidebar -->
+              <div class="lg:col-span-5">
+                <div class="rounded-2xl bg-main border border-subtle p-5 space-y-4">
+                  <div>
+                    <div class="text-[11px] font-tech uppercase tracking-widest text-muted">Client</div>
+                    <div class="text-sm font-semibold text-primary mt-0.5">${escapeHtml(project.client || 'Independent')}</div>
+                  </div>
+                  <div class="border-t border-subtle pt-3.5">
+                    <div class="text-[11px] font-tech uppercase tracking-widest text-muted">Role</div>
+                    <div class="text-sm font-semibold text-primary mt-0.5">${escapeHtml(project.role || appState.profile.role)}</div>
+                  </div>
+                  <div class="border-t border-subtle pt-3.5">
+                    <div class="text-[11px] font-tech uppercase tracking-widest text-muted">Year</div>
+                    <div class="text-sm font-semibold text-primary mt-0.5">${escapeHtml(project.year || '2026')}</div>
+                  </div>
+                  <div class="border-t border-subtle pt-3.5">
+                    <div class="text-[11px] font-tech uppercase tracking-widest text-muted">Deliverables</div>
+                    <div class="text-sm text-secondary mt-0.5 leading-relaxed">${escapeHtml(project.deliverables || 'Visual Identity, Motion Assets')}</div>
+                  </div>
+                </div>
+
+                <a
+                  href="#contact"
+                  data-close
+                  class="btn-accent w-full mt-4 py-3 rounded-xl font-semibold text-sm flex items-center justify-center gap-2"
+                >
+                  <span>Inquire About Similar Work</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const closeModal = () => {
+        AnimationManager.stop(`modal-canvas-${project.id}`);
+        modal.remove();
+      };
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('[data-close]')) {
+          closeModal();
+        }
+      });
+
+      root.appendChild(modal);
+      if (window.lucide) lucide.createIcons({ nodes: [modal] });
+
+      // Mount canvas inside modal if needed
+      const modalCanvas = modal.querySelector(`#modal-canvas-${project.id}`);
+      if (modalCanvas) {
+        const presetId = modalCanvas.getAttribute('data-preset');
+        AnimationManager.register(`modal-canvas-${project.id}`, modalCanvas, (ctx, w, h, t) => {
+          drawAnimatedPreset(presetId, ctx, w, h, t);
+        });
+      }
+    }
+
+    function openShowreelModal() {
+      const root = document.getElementById('modal-root');
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 z-[75] bg-black/85 backdrop-blur-md flex items-center justify-center p-3 sm:p-6';
+
+      const customEmbed = renderVideoEmbed(appState.profile.showreelUrl);
+      let isPlaying = true;
+      let virtualTime = 0;
+      let lastFrame = performance.now();
+
+      modal.innerHTML = `
+        <div class="bg-surface border border-strong rounded-3xl max-w-5xl w-full overflow-hidden shadow-2xl modal-animate">
+          <div class="px-5 sm:px-6 py-4 border-b border-subtle flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full accent-bg"></span>
+              <h3 class="font-display font-bold text-base sm:text-lg text-primary">${escapeHtml(appState.profile.showreelTitle)}</h3>
+            </div>
+            <button type="button" data-close class="w-9 h-9 rounded-xl bg-main border border-subtle hover:border-strong flex items-center justify-center text-primary">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="p-4 sm:p-6 bg-black">
+            <div class="w-full aspect-video rounded-2xl overflow-hidden bg-[#07070B] border border-white/10 relative">
+              ${customEmbed ? customEmbed : `<canvas id="modal-showreel-canvas" class="kinetic-canvas"></canvas>`}
+            </div>
+
+            ${
+              customEmbed
+                ? ''
+                : `
+              <!-- Interactive Built-in Canvas Reel Controls -->
+              <div class="mt-4 flex flex-wrap items-center justify-between gap-4 px-1">
+                <div class="flex items-center gap-3">
+                  <button type="button" id="reel-play-toggle" class="btn-accent px-4 py-2 rounded-xl text-xs font-tech font-bold flex items-center gap-1.5">
+                    <i data-lucide="pause" class="w-3.5 h-3.5"></i>
+                    <span>Pause</span>
+                  </button>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" data-chapter="0" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-tech text-white">01 Type</button>
+                    <button type="button" data-chapter="4" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-tech text-white">02 3D</button>
+                    <button type="button" data-chapter="8" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-tech text-white">03 UI</button>
+                    <button type="button" data-chapter="12" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-tech text-white">04 Arch</button>
+                  </div>
+                </div>
+                <div class="text-xs font-tech text-white/60">
+                  Tip: Set a custom YouTube, Vimeo, or MP4 URL in <span class="text-white underline cursor-pointer" data-goto-admin>Admin → Profile</span>
+                </div>
+              </div>
+            `
+            }
+          </div>
+        </div>
+      `;
+
+      const closeModal = () => {
+        AnimationManager.stop('modal-showreel-player');
+        modal.remove();
+      };
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('[data-close]')) {
+          closeModal();
+        } else if (e.target.closest('[data-goto-admin]')) {
+          closeModal();
+          openAdminEntry();
+        } else if (e.target.closest('[data-chapter]')) {
+          virtualTime = Number(e.target.closest('[data-chapter]').getAttribute('data-chapter')) + 0.05;
+        }
+      });
+
+      root.appendChild(modal);
+      if (window.lucide) lucide.createIcons({ nodes: [modal] });
+
+      if (!customEmbed) {
+        const canvas = modal.querySelector('#modal-showreel-canvas');
+        const playBtn = modal.querySelector('#reel-play-toggle');
+
+        if (playBtn) {
+          playBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            lastFrame = performance.now();
+            playBtn.innerHTML = `<i data-lucide="${isPlaying ? 'pause' : 'play'}" class="w-3.5 h-3.5"></i><span>${isPlaying ? 'Pause' : 'Play'}</span>`;
+            if (window.lucide) lucide.createIcons({ nodes: [playBtn] });
+          });
+        }
+
+        AnimationManager.register('modal-showreel-player', canvas, (ctx, w, h) => {
+          const now = performance.now();
+          if (isPlaying) {
+            virtualTime += (now - lastFrame) / 1000;
+          }
+          lastFrame = now;
+          drawShowreelFrame(ctx, w, h, virtualTime, true);
+        });
+      }
+    }
+
+    /* ========================================================================
+       7. ADMIN DEMO LOGIN & SELF-MODIFIABLE CMS WORKSPACE
+       ======================================================================== */
+    function openAdminEntry() {
+      if (isAdminAuthenticated) {
+        switchToAdmin();
+        return;
+      }
+
+      const root = document.getElementById('modal-root');
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 z-[80] bg-black/80 backdrop-blur-md flex items-center justify-center p-4';
+
+      modal.innerHTML = `
+        <div class="bg-surface border border-strong rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl modal-animate">
+          <div class="flex items-center justify-between mb-6">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl accent-bg flex items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-xl text-primary">Admin CMS Demo</h3>
+                <p class="text-xs font-tech text-secondary">Modify your portfolio in real time</p>
+              </div>
+            </div>
+            <button type="button" data-close class="w-8 h-8 rounded-lg bg-main border border-subtle flex items-center justify-center text-secondary hover:text-primary">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <div class="rounded-2xl bg-main border border-subtle p-3.5 mb-5 text-xs text-secondary flex items-start gap-2.5">
+            <i data-lucide="sparkles" class="w-4 h-4 accent-text shrink-0 mt-0.5"></i>
+            <span>Demo credentials are pre-filled below. Click <strong class="text-primary">Enter Admin Demo</strong> for instant access to edit projects, profile, theme, and inbox.</span>
+          </div>
+
+          <form id="admin-login-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Username</label>
+              <input type="text" name="username" value="admin" required class="studio-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Passcode</label>
+              <input type="password" name="passcode" value="demo2026" required class="studio-input" />
+            </div>
+            <div id="admin-login-error" class="hidden text-xs text-red-400 font-medium"></div>
+
+            <button type="submit" class="btn-accent w-full py-3.5 rounded-xl font-semibold text-sm flex items-center justify-center gap-2 mt-2">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+              <span>Enter Admin Demo</span>
+            </button>
+          </form>
+        </div>
+      `;
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('[data-close]')) {
+          modal.remove();
+        }
+      });
+
+      const form = modal.querySelector('#admin-login-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const user = String(fd.get('username') || '').trim();
+        const pass = String(fd.get('passcode') || '').trim();
+        if (user === 'admin' && pass === 'demo2026') {
+          isAdminAuthenticated = true;
+          modal.remove();
+          showToast('Welcome to the Admin CMS Demo!', 'success');
+          switchToAdmin();
+        } else {
+          const errEl = modal.querySelector('#admin-login-error');
+          errEl.textContent = 'Invalid credentials. Use Username: admin / Passcode: demo2026';
+          errEl.classList.remove('hidden');
+        }
+      });
+
+      root.appendChild(modal);
+      if (window.lucide) lucide.createIcons({ nodes: [modal] });
+    }
+
+    function switchToAdmin(tab = null) {
+      if (tab) activeAdminTab = tab;
+      currentView = 'admin';
+      document.getElementById('public-app').classList.add('hidden');
+      document.getElementById('admin-app').classList.remove('hidden');
+      window.scrollTo({ top: 0 });
+      renderAdminApp();
+    }
+
+    function switchToPublic() {
+      currentView = 'public';
+      document.getElementById('admin-app').classList.add('hidden');
+      document.getElementById('public-app').classList.remove('hidden');
+      window.scrollTo({ top: 0 });
+      renderPublicSite();
+    }
+
+    function setAdminTab(tab) {
+      activeAdminTab = tab;
+      mobileAdminNavOpen = false;
+      renderAdminApp();
+    }
+
+    function renderAdminApp() {
+      AnimationManager.stopAll();
+      const container = document.getElementById('admin-app');
+      const unreadCount = appState.messages.filter((m) => !m.read).length;
+
+      const navItems = [
+        { id: 'dashboard', label: 'Dashboard', icon: 'layout-dashboard' },
+        { id: 'projects', label: 'Projects Manager', icon: 'folder-kanban', badge: appState.projects.length },
+        { id: 'profile', label: 'Profile & Hero', icon: 'user-pen' },
+        { id: 'services', label: 'Services & Skills', icon: 'layers' },
+        { id: 'theme', label: 'Theme & Style', icon: 'palette' },
+        { id: 'inbox', label: 'Client Inbox', icon: 'inbox', badge: unreadCount > 0 ? unreadCount : null, highlight: unreadCount > 0 },
+        { id: 'backup', label: 'Backup & Reset', icon: 'database' },
+      ];
+
+      container.innerHTML = `
+        <div class="min-h-screen flex flex-col lg:flex-row bg-main">
+          <!-- ===================== ADMIN SIDEBAR ===================== -->
+          <aside class="lg:w-72 lg:shrink-0 bg-surface border-b lg:border-b-0 lg:border-r border-subtle flex flex-col">
+            <!-- Brand Header -->
+            <div class="h-16 px-5 border-b border-subtle flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl accent-bg font-display font-extrabold text-xs flex items-center justify-center">
+                  ${escapeHtml(appState.profile.monogram || 'KS')}
+                </div>
+                <div class="leading-tight">
+                  <div class="font-display font-bold text-sm text-primary">Studio CMS</div>
+                  <div class="text-[11px] font-tech text-muted">Self-Editable Admin</div>
+                </div>
+              </div>
+              <button
+                type="button"
+                onclick="toggleMobileAdminNav()"
+                class="lg:hidden w-9 h-9 rounded-xl bg-main border border-subtle flex items-center justify-center text-primary"
+              >
+                <i data-lucide="${mobileAdminNavOpen ? 'x' : 'menu'}" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="${mobileAdminNavOpen ? 'block' : 'hidden'} lg:block p-3.5 space-y-1 flex-1">
+              ${navItems
+                .map((item) => {
+                  const active = activeAdminTab === item.id;
+                  return `
+                    <button
+                      type="button"
+                      onclick="setAdminTab('${item.id}')"
+                      class="w-full px-3.5 py-2.5 rounded-xl text-sm font-medium flex items-center justify-between transition ${
+                        active
+                          ? 'accent-bg font-semibold shadow'
+                          : 'text-secondary hover:text-primary hover:bg-[var(--bg-surface-hover)]'
+                      }"
+                    >
+                      <span class="flex items-center gap-3">
+                        <i data-lucide="${item.icon}" class="w-4 h-4"></i>
+                        <span>${item.label}</span>
+                      </span>
+                      ${
+                        item.badge !== null && item.badge !== undefined
+                          ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-tech font-bold ${
+                              active
+                                ? 'bg-black/20 text-current'
+                                : item.highlight
+                                ? 'bg-red-500 text-white'
+                                : 'bg-main text-secondary border border-subtle'
+                            }">${item.badge}</span>`
+                          : ''
+                      }
+                    </button>
+                  `;
+                })
+                .join('')}
+            </nav>
+
+            <!-- Sidebar Footer -->
+            <div class="hidden lg:block p-4 border-t border-subtle">
+              <button
+                type="button"
+                onclick="switchToPublic()"
+                class="btn-outline w-full py-2.5 rounded-xl text-xs font-tech font-semibold flex items-center justify-center gap-2"
+              >
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                <span>View Public Website</span>
+              </button>
+            </div>
+          </aside>
+
+          <!-- ===================== ADMIN MAIN WORKSPACE ===================== -->
+          <div class="flex-1 flex flex-col min-w-0">
+            <!-- Top Bar with Prominent Live Preview Toggle -->
+            <header class="sticky top-0 z-30 h-16 px-4 sm:px-8 glass-panel border-b border-subtle flex items-center justify-between gap-4">
+              <div>
+                <h1 class="font-display font-bold text-lg sm:text-xl text-primary capitalize">
+                  ${escapeHtml(navItems.find((n) => n.id === activeAdminTab)?.label || 'Dashboard')}
+                </h1>
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onclick="toggleQuickTheme()"
+                  title="Switch Dark/Light Mode"
+                  class="w-9 h-9 rounded-xl bg-surface border border-subtle flex items-center justify-center text-secondary hover:text-primary"
+                >
+                  <i data-lucide="${appState.theme.mode === 'dark' ? 'sun' : 'moon'}" class="w-4 h-4"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="switchToPublic()"
+                  class="btn-accent px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-2"
+                >
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                  <span>Live Preview / Public Site</span>
+                </button>
+              </div>
+            </header>
+
+            <!-- Dynamic Tab Body -->
+            <main class="p-4 sm:p-8 max-w-6xl w-full mx-auto flex-1">
+              ${renderAdminTabContent()}
+            </main>
+          </div>
+        </div>
+      `;
+
+      if (window.lucide) lucide.createIcons();
+      mountVisibleCanvases();
+    }
+
+    function toggleMobileAdminNav() {
+      mobileAdminNavOpen = !mobileAdminNavOpen;
+      renderAdminApp();
+    }
+
+    function renderAdminTabContent() {
+      switch (activeAdminTab) {
+        case 'dashboard': return renderAdminDashboard();
+        case 'projects': return renderAdminProjects();
+        case 'profile': return renderAdminProfileEditor();
+        case 'services': return renderAdminServicesEditor();
+        case 'theme': return renderAdminThemeEditor();
+        case 'inbox': return renderAdminInbox();
+        case 'backup': return renderAdminBackup();
+        default: return renderAdminDashboard();
+      }
+    }
+
+    /* --- ADMIN TAB 1: DASHBOARD OVERVIEW --- */
+    function renderAdminDashboard() {
+      const totalProjects = appState.projects.length;
+      const graphicCount = appState.projects.filter((p) => p.category === 'Graphic Design' || p.category === 'Branding').length;
+      const motionCount = appState.projects.filter((p) => p.category === 'Motion Design' || p.category === '3D & Motion').length;
+      const unreadCount = appState.messages.filter((m) => !m.read).length;
+
+      return `
+        <div class="space-y-8">
+          <!-- Welcome Banner -->
+          <div class="rounded-3xl bg-surface border border-subtle p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div>
+              <span class="text-xs font-tech uppercase tracking-widest accent-text font-semibold">Portfolio CMS Ready</span>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-primary mt-1">Welcome back, ${escapeHtml(appState.profile.name)}</h2>
+              <p class="text-sm text-secondary mt-1.5">All edits save automatically to your browser and reflect immediately on your public website.</p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+              <button type="button" onclick="openProjectEditorModal()" class="btn-accent px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add Project</span>
+              </button>
+              <button type="button" onclick="setAdminTab('theme')" class="btn-outline px-4 py-2.5 rounded-xl text-sm font-medium flex items-center gap-2">
+                <i data-lucide="palette" class="w-4 h-4"></i>
+                <span>Customize Theme</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Metric Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="rounded-2xl bg-surface border border-subtle p-5">
+              <div class="flex items-center justify-between text-secondary mb-3">
+                <span class="text-xs font-tech uppercase tracking-wider">Total Projects</span>
+                <i data-lucide="folder-kanban" class="w-4 h-4 accent-text"></i>
+              </div>
+              <div class="font-display font-extrabold text-3xl text-primary">${totalProjects}</div>
+            </div>
+            <div class="rounded-2xl bg-surface border border-subtle p-5">
+              <div class="flex items-center justify-between text-secondary mb-3">
+                <span class="text-xs font-tech uppercase tracking-wider">Graphic &amp; Brand</span>
+                <i data-lucide="pen-tool" class="w-4 h-4 accent-text"></i>
+              </div>
+              <div class="font-display font-extrabold text-3xl text-primary">${graphicCount}</div>
+            </div>
+            <div class="rounded-2xl bg-surface border border-subtle p-5">
+              <div class="flex items-center justify-between text-secondary mb-3">
+                <span class="text-xs font-tech uppercase tracking-wider">Motion &amp; 3D</span>
+                <i data-lucide="film" class="w-4 h-4 accent-text"></i>
+              </div>
+              <div class="font-display font-extrabold text-3xl text-primary">${motionCount}</div>
+            </div>
+            <div class="rounded-2xl bg-surface border border-subtle p-5 cursor-pointer hover:border-[var(--accent)] transition" onclick="setAdminTab('inbox')">
+              <div class="flex items-center justify-between text-secondary mb-3">
+                <span class="text-xs font-tech uppercase tracking-wider">Unread Inquiries</span>
+                <i data-lucide="mail" class="w-4 h-4 ${unreadCount > 0 ? 'text-red-400' : 'accent-text'}"></i>
+              </div>
+              <div class="font-display font-extrabold text-3xl text-primary">${unreadCount}</div>
+            </div>
+          </div>
+
+          <!-- Quick Overview Grid -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Recent Projects -->
+            <div class="rounded-3xl bg-surface border border-subtle p-6">
+              <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display font-bold text-lg text-primary">Recent Portfolio Works</h3>
+                <button type="button" onclick="setAdminTab('projects')" class="text-xs font-tech accent-text hover:underline">Manage All →</button>
+              </div>
+              <div class="space-y-3">
+                ${appState.projects
+                  .slice(0, 4)
+                  .map(
+                    (p) => `
+                  <div class="flex items-center justify-between gap-3 p-3 rounded-2xl bg-main border border-subtle">
+                    <div class="min-w-0">
+                      <div class="font-semibold text-sm text-primary truncate">${escapeHtml(p.title)}</div>
+                      <div class="text-xs text-muted font-tech">${escapeHtml(p.category)} • ${escapeHtml(p.year)}</div>
+                    </div>
+                    <button type="button" onclick="openProjectEditorModal('${escapeHtml(p.id)}')" class="btn-outline px-3 py-1.5 rounded-lg text-xs font-medium shrink-0">Edit</button>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            </div>
+
+            <!-- Recent Client Messages -->
+            <div class="rounded-3xl bg-surface border border-subtle p-6">
+              <div class="flex items-center justify-between mb-5">
+                <h3 class="font-display font-bold text-lg text-primary">Latest Client Inquiries</h3>
+                <button type="button" onclick="setAdminTab('inbox')" class="text-xs font-tech accent-text hover:underline">Open Inbox →</button>
+              </div>
+              ${
+                appState.messages.length === 0
+                  ? `<p class="text-sm text-muted py-6 text-center">No inquiries yet.</p>`
+                  : `<div class="space-y-3">
+                      ${appState.messages
+                        .slice(0, 3)
+                        .map(
+                          (m) => `
+                        <div onclick="setAdminTab('inbox')" class="p-3.5 rounded-2xl bg-main border border-subtle hover:border-strong cursor-pointer transition">
+                          <div class="flex items-center justify-between gap-2">
+                            <span class="font-semibold text-sm text-primary flex items-center gap-2">
+                              ${!m.read ? '<span class="w-2 h-2 rounded-full bg-red-500"></span>' : ''}
+                              ${escapeHtml(m.name)}
+                            </span>
+                            <span class="text-[11px] font-tech text-muted">${escapeHtml(m.date)}</span>
+                          </div>
+                          <p class="text-xs text-secondary mt-1 line-clamp-2">${escapeHtml(m.message)}</p>
+                        </div>
+                      `
+                        )
+                        .join('')}
+                    </div>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* --- ADMIN TAB 2: PROJECTS MANAGER (FULL CRUD) --- */
+    function renderAdminProjects() {
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-primary">Projects Manager</h2>
+              <p class="text-sm text-secondary mt-1">Add, edit, feature, or remove Graphic Design, Motion Design, and 3D works.</p>
+            </div>
+            <button type="button" onclick="openProjectEditorModal()" class="btn-accent px-5 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 self-start sm:self-auto">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span>Add New Project</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            ${appState.projects
+              .map(
+                (p) => `
+              <div class="rounded-3xl bg-surface border border-subtle overflow-hidden flex flex-col">
+                <div class="relative aspect-[16/9] bg-[#0B0B0F] border-b border-subtle">
+                  ${renderProjectMediaHTML(p, 'admin-thumb')}
+                  <div class="absolute top-3 left-3 flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur text-[11px] font-tech text-white">${escapeHtml(p.category)}</span>
+                    ${p.videoUrl ? `<span class="px-2.5 py-1 rounded-full bg-black/70 text-[11px] font-tech accent-text">Video Linked</span>` : ''}
+                  </div>
+                  <button
+                    type="button"
+                    onclick="toggleProjectFeatured('${escapeHtml(p.id)}')"
+                    title="${p.featured ? 'Unfeature project' : 'Mark as featured'}"
+                    class="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center transition ${
+                      p.featured ? 'accent-bg shadow-lg' : 'bg-black/60 text-white/70 hover:text-white'
+                    }"
+                  >
+                    <i data-lucide="star" class="w-4 h-4 ${p.featured ? 'fill-current' : ''}"></i>
+                  </button>
+                </div>
+
+                <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="text-xs font-tech text-muted">${escapeHtml(p.client)} • ${escapeHtml(p.year)}</div>
+                    <h3 class="font-display font-bold text-lg text-primary mt-1">${escapeHtml(p.title)}</h3>
+                    <p class="text-xs text-secondary mt-1.5 line-clamp-2">${escapeHtml(p.description)}</p>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-3 border-t border-subtle">
+                    <button type="button" onclick="openCaseStudyModal('${escapeHtml(p.id)}')" class="text-xs font-tech text-secondary hover:text-primary flex items-center gap-1">
+                      <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+                      <span>Preview</span>
+                    </button>
+                    <div class="flex items-center gap-2">
+                      <button type="button" onclick="openProjectEditorModal('${escapeHtml(p.id)}')" class="btn-outline px-3.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+                        <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        <span>Edit</span>
+                      </button>
+                      <button type="button" onclick="confirmDeleteProject('${escapeHtml(p.id)}')" class="px-3 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold flex items-center gap-1 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>Delete</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleProjectFeatured(id) {
+      const p = appState.projects.find((item) => item.id === id);
+      if (!p) return;
+      p.featured = !p.featured;
+      saveState(p.featured ? 'Marked as Featured project' : 'Removed from Featured');
+      renderAdminApp();
+    }
+
+    function confirmDeleteProject(id) {
+      const p = appState.projects.find((item) => item.id === id);
+      if (!p) return;
+      openConfirmDialog({
+        title: 'Delete Project?',
+        message: `Are you sure you want to permanently remove "${p.title}" from your portfolio?`,
+        confirmLabel: 'Delete Project',
+        danger: true,
+        onConfirm: () => {
+          appState.projects = appState.projects.filter((item) => item.id !== id);
+          saveState('Project deleted from live site');
+          renderAdminApp();
+        },
+      });
+    }
+
+    // Add / Edit Project Modal (with Local Image Upload + Compression, URL, & Artistic Presets)
+    function openProjectEditorModal(projectId = null) {
+      const existing = projectId ? appState.projects.find((p) => p.id === projectId) : null;
+      const draft = existing
+        ? deepClone(existing)
+        : {
+            id: 'proj-' + Date.now(),
+            title: '',
+            category: 'Motion Design',
+            client: '',
+            role: appState.profile.role,
+            year: String(new Date().getFullYear()),
+            featured: false,
+            deliverables: '',
+            tools: ['Adobe After Effects', 'Cinema 4D'],
+            description: '',
+            coverMode: 'preset',
+            coverPreset: 'kinetic-type',
+            coverImage: '',
+            videoUrl: '',
+          };
+
+      const root = document.getElementById('modal-root');
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 z-[85] bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-5 overflow-y-auto';
+
+      const renderFormInner = () => `
+        <div class="bg-surface border border-strong rounded-3xl max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl modal-animate my-auto">
+          <div class="sticky top-0 z-20 glass-panel border-b border-subtle px-6 py-4 flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg text-primary">${existing ? 'Edit Project' : 'Add New Portfolio Project'}</h3>
+            <button type="button" data-close class="w-9 h-9 rounded-xl bg-main border border-subtle flex items-center justify-center text-secondary hover:text-primary">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <form id="project-editor-form" class="p-6 space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Project Title *</label>
+                <input type="text" name="title" required value="${escapeHtml(draft.title)}" placeholder="e.g. Neon Horizon Title Sequence" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Category *</label>
+                <select name="category" class="studio-input">
+                  ${['Graphic Design', 'Motion Design', '3D & Motion', 'Branding']
+                    .map((cat) => `<option value="${cat}" ${draft.category === cat ? 'selected' : ''}>${cat}</option>`)
+                    .join('')}
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Client</label>
+                <input type="text" name="client" value="${escapeHtml(draft.client)}" placeholder="Client or Studio" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Role</label>
+                <input type="text" name="role" value="${escapeHtml(draft.role)}" placeholder="Motion Designer" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Year</label>
+                <input type="text" name="year" value="${escapeHtml(draft.year)}" placeholder="2026" class="studio-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Tools (comma-separated)</label>
+                <input type="text" name="tools" value="${escapeHtml((draft.tools || []).join(', '))}" placeholder="After Effects, Cinema 4D, Figma" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Deliverables</label>
+                <input type="text" name="deliverables" value="${escapeHtml(draft.deliverables)}" placeholder="Launch Film, Styleframes, Posters" class="studio-input" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Project Description *</label>
+              <textarea name="description" rows="3" required placeholder="Describe the creative challenge, motion direction, and outcome..." class="studio-input resize-none">${escapeHtml(draft.description)}</textarea>
+            </div>
+
+            <!-- Cover Visual Selector -->
+            <div class="rounded-2xl bg-main border border-subtle p-4 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-tech uppercase tracking-wider text-primary font-semibold">Cover Artwork Source</label>
+                <div class="flex items-center gap-1.5">
+                  ${[
+                    { id: 'preset', label: 'Artistic Preset' },
+                    { id: 'upload', label: 'Upload Image' },
+                    { id: 'url', label: 'Image URL' },
+                  ]
+                    .map(
+                      (tab) => `
+                    <button
+                      type="button"
+                      data-cover-mode="${tab.id}"
+                      class="px-3 py-1.5 rounded-lg text-xs font-tech font-medium transition ${
+                        draft.coverMode === tab.id ? 'accent-bg font-bold' : 'bg-surface border border-subtle text-secondary'
+                      }"
+                    >
+                      ${tab.label}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              <!-- Mode 1: Artistic Presets -->
+              <div id="cover-panel-preset" class="${draft.coverMode === 'preset' ? 'block' : 'hidden'}">
+                <select name="coverPreset" id="cover-preset-select" class="studio-input">
+                  ${ART_PRESETS.map((pr) => `<option value="${pr.id}" ${draft.coverPreset === pr.id ? 'selected' : ''}>${pr.label}</option>`).join('')}
+                </select>
+                <p class="text-[11px] text-muted mt-1.5">Built-in generative SVG &amp; animated canvas artwork that automatically adapts to your site accent color.</p>
+              </div>
+
+              <!-- Mode 2: Local File Upload -->
+              <div id="cover-panel-upload" class="${draft.coverMode === 'upload' ? 'block' : 'hidden'} space-y-3">
+                <input type="file" accept="image/*" id="cover-file-input" class="block w-full text-xs text-secondary file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[var(--accent)] file:text-[var(--accent-fg)] cursor-pointer" />
+                <p class="text-[11px] text-muted">Automatically compressed via canvas to keep localStorage ultra-fast.</p>
+                <div id="upload-preview-wrap" class="${draft.coverMode === 'upload' && draft.coverImage ? 'block' : 'hidden'} w-44 aspect-video rounded-xl overflow-hidden border border-strong bg-black">
+                  <img id="upload-preview-img" src="${draft.coverMode === 'upload' ? escapeHtml(draft.coverImage) : ''}" class="w-full h-full object-cover" />
+                </div>
+              </div>
+
+              <!-- Mode 3: External Image URL -->
+              <div id="cover-panel-url" class="${draft.coverMode === 'url' ? 'block' : 'hidden'} space-y-2">
+                <input type="url" name="coverImageUrl" id="cover-url-input" value="${draft.coverMode === 'url' ? escapeHtml(draft.coverImage) : ''}" placeholder="https://example.com/your-artwork.jpg" class="studio-input" />
+              </div>
+            </div>
+
+            <!-- Optional Video Embed URL -->
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Motion Video / Embed URL (Optional)</label>
+              <input type="url" name="videoUrl" value="${escapeHtml(draft.videoUrl || '')}" placeholder="YouTube, Vimeo, or direct .mp4 link for Case Study playback" class="studio-input" />
+            </div>
+
+            <!-- Featured Checkbox -->
+            <label class="flex items-center gap-3 cursor-pointer select-none pt-1">
+              <input type="checkbox" name="featured" ${draft.featured ? 'checked' : ''} class="w-4 h-4 accent-[var(--accent)] rounded" />
+              <span class="text-sm text-primary font-medium">Highlight as Featured Project (Star Badge)</span>
+            </label>
+
+            <div class="flex items-center justify-end gap-3 pt-4 border-t border-subtle">
+              <button type="button" data-close class="btn-outline px-5 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
+              <button type="submit" class="btn-accent px-6 py-2.5 rounded-xl text-sm font-semibold">
+                ${existing ? 'Save Project Changes' : 'Publish Project'}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      modal.innerHTML = renderFormInner();
+
+      const switchCoverMode = (mode) => {
+        draft.coverMode = mode;
+        modal.querySelectorAll('[data-cover-mode]').forEach((btn) => {
+          const active = btn.getAttribute('data-cover-mode') === mode;
+          btn.className = `px-3 py-1.5 rounded-lg text-xs font-tech font-medium transition ${
+            active ? 'accent-bg font-bold' : 'bg-surface border border-subtle text-secondary'
+          }`;
+        });
+        ['preset', 'upload', 'url'].forEach((m) => {
+          modal.querySelector(`#cover-panel-${m}`).classList.toggle('hidden', m !== mode);
+        });
+      };
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('[data-close]')) {
+          modal.remove();
+          return;
+        }
+        const modeBtn = e.target.closest('[data-cover-mode]');
+        if (modeBtn) {
+          switchCoverMode(modeBtn.getAttribute('data-cover-mode'));
+        }
+      });
+
+      const fileInput = modal.querySelector('#cover-file-input');
+      fileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const dataUrl = await compressImageFile(file, 1000, 0.78);
+          draft.coverImage = dataUrl;
+          const imgEl = modal.querySelector('#upload-preview-img');
+          const wrapEl = modal.querySelector('#upload-preview-wrap');
+          imgEl.src = dataUrl;
+          wrapEl.classList.remove('hidden');
+          showToast('Image compressed & ready to save', 'info');
+        } catch (err) {
+          showToast(err.message || 'Could not process image', 'error');
+        }
+      });
+
+      const form = modal.querySelector('#project-editor-form');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(form);
+        const toolsArr = String(fd.get('tools') || '')
+          .split(',')
+          .map((t) => t.trim())
+          .filter(Boolean);
+
+        const updated = {
+          id: draft.id,
+          title: String(fd.get('title') || '').trim(),
+          category: String(fd.get('category') || 'Graphic Design'),
+          client: String(fd.get('client') || '').trim() || 'Independent',
+          role: String(fd.get('role') || '').trim() || appState.profile.role,
+          year: String(fd.get('year') || '').trim() || String(new Date().getFullYear()),
+          deliverables: String(fd.get('deliverables') || '').trim(),
+          tools: toolsArr,
+          description: String(fd.get('description') || '').trim(),
+          featured: fd.get('featured') === 'on',
+          coverMode: draft.coverMode,
+          coverPreset: String(fd.get('coverPreset') || draft.coverPreset || 'kinetic-type'),
+          coverImage: draft.coverMode === 'url' ? String(fd.get('coverImageUrl') || '').trim() : draft.coverMode === 'upload' ? draft.coverImage : '',
+          videoUrl: String(fd.get('videoUrl') || '').trim(),
+        };
+
+        if (existing) {
+          const idx = appState.projects.findIndex((p) => p.id === existing.id);
+          if (idx !== -1) appState.projects[idx] = updated;
+        } else {
+          appState.projects.unshift(updated);
+        }
+
+        saveState(existing ? 'Project updated on live site' : 'New project published to live site');
+        modal.remove();
+        renderAdminApp();
+      });
+
+      root.appendChild(modal);
+      if (window.lucide) lucide.createIcons({ nodes: [modal] });
+    }
+
+    /* --- ADMIN TAB 3: SITE PROFILE & HERO EDITOR --- */
+    function renderAdminProfileEditor() {
+      const p = appState.profile;
+      const stats = p.stats || [
+        { value: '68+', label: 'Projects Delivered' },
+        { value: '6+ Yrs', label: 'Experience' },
+        { value: '34+', label: 'Happy Clients' },
+      ];
+
+      return `
+        <form onsubmit="saveProfileForm(event)" class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-primary">Site Profile &amp; Hero Editor</h2>
+              <p class="text-sm text-secondary mt-1">Customize every headline, bio, showreel link, metric, and social URL.</p>
+            </div>
+            <button type="submit" class="btn-accent px-6 py-3 rounded-xl text-sm font-semibold flex items-center gap-2 self-start sm:self-auto">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Save Profile Changes</span>
+            </button>
+          </div>
+
+          <!-- Brand Identity & Hero -->
+          <div class="rounded-3xl bg-surface border border-subtle p-6 space-y-4">
+            <h3 class="font-display font-bold text-base text-primary border-b border-subtle pb-3">Identity &amp; Hero Section</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Brand / Designer Name</label>
+                <input type="text" name="name" value="${escapeHtml(p.name)}" required class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Monogram (2 chars)</label>
+                <input type="text" name="monogram" maxlength="3" value="${escapeHtml(p.monogram)}" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Role / Title</label>
+                <input type="text" name="role" value="${escapeHtml(p.role)}" class="studio-input" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Availability Badge Text</label>
+                <input type="text" name="availability" value="${escapeHtml(p.availability)}" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Location</label>
+                <input type="text" name="location" value="${escapeHtml(p.location)}" class="studio-input" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Hero Headline</label>
+              <input type="text" name="heroHeadline" value="${escapeHtml(p.heroHeadline)}" class="studio-input" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Hero Subheadline / Tagline</label>
+              <textarea name="heroSubheadline" rows="2" class="studio-input resize-none">${escapeHtml(p.heroSubheadline)}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Marquee Specialties (comma-separated)</label>
+              <input type="text" name="marqueeText" value="${escapeHtml(p.marqueeText)}" class="studio-input" />
+            </div>
+          </div>
+
+          <!-- Showreel & About -->
+          <div class="rounded-3xl bg-surface border border-subtle p-6 space-y-4">
+            <h3 class="font-display font-bold text-base text-primary border-b border-subtle pb-3">Showreel &amp; About Section</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Showreel Title</label>
+                <input type="text" name="showreelTitle" value="${escapeHtml(p.showreelTitle)}" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Showreel Video URL (YouTube / Vimeo / MP4)</label>
+                <input type="url" name="showreelUrl" value="${escapeHtml(p.showreelUrl || '')}" placeholder="Leave empty for built-in animated canvas reel" class="studio-input" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Showreel Subtitle</label>
+              <input type="text" name="showreelSubtitle" value="${escapeHtml(p.showreelSubtitle)}" class="studio-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">About Section Heading</label>
+              <input type="text" name="aboutTitle" value="${escapeHtml(p.aboutTitle)}" class="studio-input" />
+            </div>
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">About Bio</label>
+              <textarea name="aboutBio" rows="3" class="studio-input resize-none">${escapeHtml(p.aboutBio)}</textarea>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+              ${stats
+                .slice(0, 3)
+                .map(
+                  (st, i) => `
+                <div class="p-3.5 rounded-2xl bg-main border border-subtle space-y-2">
+                  <div class="text-[11px] font-tech uppercase text-muted">Metric #${i + 1}</div>
+                  <input type="text" name="statVal${i}" value="${escapeHtml(st.value)}" placeholder="68+" class="studio-input py-2" />
+                  <input type="text" name="statLbl${i}" value="${escapeHtml(st.label)}" placeholder="Projects Delivered" class="studio-input py-2 text-xs" />
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Contact & Social Links -->
+          <div class="rounded-3xl bg-surface border border-subtle p-6 space-y-4">
+            <h3 class="font-display font-bold text-base text-primary border-b border-subtle pb-3">Contact &amp; Social Profiles</h3>
+            <div>
+              <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">Contact Email</label>
+              <input type="email" name="email" value="${escapeHtml(p.email)}" class="studio-input" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${['behance', 'upwork', 'instagram', 'vimeo', 'linkedin']
+                .map(
+                  (soc) => `
+                <div>
+                  <label class="block text-xs font-tech uppercase tracking-wider text-secondary mb-1.5">${soc}</label>
+                  <input type="url" name="social_${soc}" value="${escapeHtml((p.socials && p.socials[soc]) || '')}" placeholder="https://${soc}.com/..." class="studio-input" />
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="btn-accent px-7 py-3.5 rounded-xl text-sm font-semibold flex items-center gap-2">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Save All Profile Settings</span>
+            </button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveProfileForm(e) {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const p = appState.profile;
+      p.name = String(fd.get('name') || '').trim() || 'Kan Sovath';
+      p.monogram = String(fd.get('monogram') || '').trim() || p.name.slice(0, 2).toUpperCase();
+      p.role = String(fd.get('role') || '').trim();
+      p.availability = String(fd.get('availability') || '').trim();
+      p.location = String(fd.get('location') || '').trim();
+      p.heroHeadline = String(fd.get('heroHeadline') || '').trim();
+      p.heroSubheadline = String(fd.get('heroSubheadline') || '').trim();
+      p.marqueeText = String(fd.get('marqueeText') || '').trim();
+      p.showreelTitle = String(fd.get('showreelTitle') || '').trim();
+      p.showreelSubtitle = String(fd.get('showreelSubtitle') || '').trim();
+      p.showreelUrl = String(fd.get('showreelUrl') || '').trim();
+      p.aboutTitle = String(fd.get('aboutTitle') || '').trim();
+      p.aboutBio = String(fd.get('aboutBio') || '').trim();
+      p.email = String(fd.get('email') || '').trim();
+
+      p.stats = [0, 1, 2].map((i) => ({
+        value: String(fd.get(`statVal${i}`) || '').trim(),
+        label: String(fd.get(`statLbl${i}`) || '').trim(),
+      }));
+
+      p.socials = {
+        behance: String(fd.get('social_behance') || '').trim(),
+        upwork: String(fd.get('social_upwork') || '').trim(),
+        instagram: String(fd.get('social_instagram') || '').trim(),
+        vimeo: String(fd.get('social_vimeo') || '').trim(),
+        linkedin: String(fd.get('social_linkedin') || '').trim(),
+      };
+
+      applyTheme();
+      saveState('Profile & Hero settings saved to live site');
+      renderAdminApp();
+    }
+
+    /* --- ADMIN TAB 4: SERVICES & SKILLS EDITOR --- */
+    function renderAdminServicesEditor() {
+      return `
+        <div class="space-y-8">
+          <!-- Skills / Software Tags -->
+          <div class="rounded-3xl bg-surface border border-subtle p-6 space-y-5">
+            <div>
+              <h2 class="font-display font-bold text-xl text-primary">Software &amp; Skills Stack</h2>
+              <p class="text-xs sm:text-sm text-secondary mt-1">Add or remove the tool badges displayed in your About section.</p>
+            </div>
+
+            <form onsubmit="addSkillTag(event)" class="flex gap-2.5 max-w-md">
+              <input type="text" name="skill" required placeholder="e.g. Houdini, DaVinci Resolve" class="studio-input" />
+              <button type="submit" class="btn-accent px-5 py-2.5 rounded-xl text-sm font-semibold shrink-0">Add</button>
+            </form>
+
+            <div class="flex flex-wrap gap-2">
+              ${appState.skills
+                .map(
+                  (skill, idx) => `
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-main border border-subtle text-xs sm:text-sm font-tech text-primary">
+                  <span>${escapeHtml(skill)}</span>
+                  <button type="button" onclick="removeSkillTag(${idx})" class="text-muted hover:text-red-400 transition">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                  </button>
+                </span>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+
+          <!-- Services Manager -->
+          <div class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h2 class="font-display font-bold text-xl text-primary">Services Offerings</h2>
+                <p class="text-xs sm:text-sm text-secondary mt-1">Manage your studio service cards shown on the public website.</p>
+              </div>
+              <button type="button" onclick="openServiceEditorModal()" class="btn-accent px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-2 self-start sm:self-auto">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Add Service</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${appState.services
+                .map(
+                  (srv) => `
+                <div class="rounded-2xl bg-surface border border-subtle p-5 flex flex-col justify-between gap-4">
+                  <div>
+                    <div class="flex items-center gap-3 mb-3">
+                      <div class="w-10 h-10 rounded-xl bg-main border border-strong flex items-center justify-center accent-text">
+                        <i data-lucide="${escapeHtml(srv.icon || 'sparkles')}" class="w-5 h-5"></i>
+                      </div>
+                      <h3 class="font-display font-bold text-base text-primary">${escapeHtml(srv.title)}</h3>
+                    </div>
+                    <p class="text-xs sm:text-sm text-secondary leading-relaxed">${escapeHtml(srv.description)}</p>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-2 pt-3 border-t border-subtle">
+                    <div class="flex flex-wrap gap-1.5">
+                      ${(srv.tags || []).map((t) => `<span class="px-2 py-0.5 rounded-md bg-main text-[11px] font-tech text-muted">${escapeHtml(t)}</span>`).join('')}
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="openServiceEditorModal('${escapeHtml(srv.id)}')" class="btn-outline px-3 py-1.5 rounded-lg text-xs font-medium">Edit</button>
+                      <button type="button" onclick="deleteService('${escapeHtml(srv.id)}')" class="px-2.5 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-medium">Delete</button>
+                    </div>
+                  </div>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addSkillTag(e) {
+      e.preventDefault();
+      const input = e.target.querySelector('input[name="skill"]');
+      const val = (input.value || '').trim();
+      if (!val) return;
+      if (!appState.skills.includes(val)) {
+        appState.skills.push(val);
+        saveState(`Added "${val}" to skills`);
+        renderAdminApp();
+      } else {
+        showToast('Skill already exists', 'info');
+      }
+    }
+
+    function removeSkillTag(idx) {
+      appState.skills.splice(idx, 1);
+      saveState('Skill removed');
+      renderAdminApp();
+    }
+
+    function deleteService(id) {
+      appState.services = appState.services.filter((s) => s.id !== id);
+      saveState('Service removed');
+      renderAdminApp();
+    }
+
+    function openServiceEditorModal(serviceId = null) {
+      const existing = serviceId ? appState.services.find((s) => s.id === serviceId) : null;
+      const draft = existing
+        ? deepClone(existing)
+        : { id: 'srv-' + Date.now(), icon: 'sparkles', title: '', description: '', tags: [] };
+
+      const iconOptions = ['layers', 'film', 'box', 'sparkles', 'pen-tool', 'aperture', 'monitor', 'wand-2', 'compass'];
+
+      const root = document.getElementById('modal-root');
+      const modal = document.createElement('div');
+      modal.className = 'fixed inset-0 z-[85] bg-black/80 backdrop-blur-md flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="bg-surface border border-strong rounded-3xl max-w-lg w-full p-6 shadow-2xl modal-animate">
+          <div class="flex items-center justify-between mb-5">
+            <h3 class="font-display font-bold text-lg text-primary">${existing ? 'Edit Service' : 'Add Service'}</h3>
+            <button type="button" data-close class="w-8 h-8 rounded-lg bg-main border border-subtle flex items-center justify-center text-secondary">
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <form id="service-editor-form" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label class="block text-xs font-tech uppercase text-secondary mb-1.5">Service Title *</label>
+                <input type="text" name="title" required value="${escapeHtml(draft.title)}" placeholder="e.g. 3D Motion Direction" class="studio-input" />
+              </div>
+              <div>
+                <label class="block text-xs font-tech uppercase text-secondary mb-1.5">Icon</label>
+                <select name="icon" class="studio-input">
+                  ${iconOptions.map((ic) => `<option value="${ic}" ${draft.icon === ic ? 'selected' : ''}>${ic}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-tech uppercase text-secondary mb-1.5">Description *</label>
+              <textarea name="description" rows="3" required class="studio-input resize-none">${escapeHtml(draft.description)}</textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-tech uppercase text-secondary mb-1.5">Deliverable Tags (comma-separated)</label>
+              <input type="text" name="tags" value="${escapeHtml((draft.tags || []).join(', '))}" placeholder="Branding, Packaging, Motion" class="studio-input" />
+            </div>
+            <div class="flex justify-end gap-2.5 pt-3">
+              <button type="button" data-close class="btn-outline px-4 py-2 rounded-xl text-sm">Cancel</button>
+              <button type="submit" class="btn-accent px-5 py-2 rounded-xl text-sm font-semibold">Save Service</button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal || e.target.closest('[data-close]')) modal.remove();
+      });
+
+      modal.querySelector('#service-editor-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const updated = {
+          id: draft.id,
+          icon: String(fd.get('icon') || 'sparkles'),
+          title: String(fd.get('title') || '').trim(),
+          description: String(fd.get('description') || '').trim(),
+          tags: String(fd.get('tags') || '').split(',').map((t) => t.trim()).filter(Boolean),
+        };
+        if (existing) {
+          const idx = appState.services.findIndex((s) => s.id === existing.id);
+          if (idx !== -1) appState.services[idx] = updated;
+        } else {
+          appState.services.push(updated);
+        }
+        saveState('Service saved to live site');
+        modal.remove();
+        renderAdminApp();
+      });
+
+      root.appendChild(modal);
+      if (window.lucide) lucide.createIcons({ nodes: [modal] });
+    }
+
+    /* --- ADMIN TAB 5: THEME & APPEARANCE EDITOR --- */
+    function renderAdminThemeEditor() {
+      const { mode, accent, displayFont } = appState.theme;
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-primary">Theme &amp; Appearance</h2>
+            <p class="text-sm text-secondary mt-1">Customize the studio palette, accent energy, and display typography in real time.</p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Dark / Light Mode Switch -->
+              <div class="rounded-3xl bg-surface border border-subtle p-6">
+                <h3 class="font-display font-bold text-base text-primary mb-4">Color Scheme Mode</h3>
+                <div class="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onclick="updateThemeProp('mode', 'dark')"
+                    class="p-4 rounded-2xl border text-left transition flex items-center gap-3 ${
+                      mode === 'dark' ? 'border-[var(--accent)] bg-main ring-1 ring-[var(--accent)]' : 'border-subtle bg-main/50 hover:border-strong'
+                    }"
+                  >
+                    <div class="w-10 h-10 rounded-xl bg-[#09090B] border border-white/15 flex items-center justify-center text-white">
+                      <i data-lucide="moon" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-sm text-primary">Dark Studio</div>
+                      <div class="text-xs text-muted">#09090B Deep Obsidian</div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onclick="updateThemeProp('mode', 'light')"
+                    class="p-4 rounded-2xl border text-left transition flex items-center gap-3 ${
+                      mode === 'light' ? 'border-[var(--accent)] bg-main ring-1 ring-[var(--accent)]' : 'border-subtle bg-main/50 hover:border-strong'
+                    }"
+                  >
+                    <div class="w-10 h-10 rounded-xl bg-[#F7F7F5] border border-black/15 flex items-center justify-center text-black">
+                      <i data-lucide="sun" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <div class="font-semibold text-sm text-primary">Light Editorial</div>
+                      <div class="text-xs text-muted">#F7F7F5 Crisp Gallery</div>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Accent Presets + Custom Picker -->
+              <div class="rounded-3xl bg-surface border border-subtle p-6 space-y-5">
+                <h3 class="font-display font-bold text-base text-primary">Electric Accent Color</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  ${ACCENT_PRESETS.map(
+                    (preset) => `
+                    <button
+                      type="button"
+                      onclick="updateThemeProp('accent', '${preset.hex}')"
+                      class="p-3 rounded-2xl bg-main border transition flex items-center gap-3 ${
+                        accent.toLowerCase() === preset.hex.toLowerCase() ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]' : 'border-subtle hover:border-strong'
+                      }"
+                    >
+                      <span class="w-7 h-7 rounded-lg shrink-0 border border-black/20" style="background-color: ${preset.hex}"></span>
+                      <div class="text-left min-w-0">
+                        <div class="text-xs font-semibold text-primary truncate">${preset.name}</div>
+                        <div class="text-[10px] font-tech text-muted">${preset.hex}</div>
+                      </div>
+                    </button>
+                  `
+                  ).join('')}
+                </div>
+
+                <!-- Custom Color Picker -->
+                <div class="pt-4 border-t border-subtle flex flex-wrap items-center justify-between gap-4">
+                  <div>
+                    <div class="text-sm font-semibold text-primary">Custom Hex Accent</div>
+                    <div class="text-xs text-muted">Button contrast auto-adjusts for readability.</div>
+                  </div>
+                  <div class="flex items-center gap-2.5">
+                    <input
+                      type="color"
+                      value="${escapeHtml(accent)}"
+                      oninput="updateThemeProp('accent', this.value, false)"
+                      onchange="updateThemeProp('accent', this.value, true)"
+                      class="w-11 h-11 rounded-xl border border-strong bg-transparent cursor-pointer"
+                    />
+                    <input
+                      type="text"
+                      value="${escapeHtml(accent)}"
+                      onchange="if(/^#[0-9A-Fa-f]{6}$/.test(this.value)) updateThemeProp('accent', this.value, true)"
+                      class="studio-input w-28 font-tech uppercase text-xs"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Display Typography -->
+              <div class="rounded-3xl bg-surface border border-subtle p-6">
+                <h3 class="font-display font-bold text-base text-primary mb-3">Display Heading Font</h3>
+                <div class="grid grid-cols-2 gap-3">
+                  ${['Syne', 'Space Grotesk']
+                    .map(
+                      (font) => `
+                    <button
+                      type="button"
+                      onclick="updateThemeProp('displayFont', '${font}')"
+                      class="p-4 rounded-2xl bg-main border text-left transition ${
+                        displayFont === font ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]' : 'border-subtle hover:border-strong'
+                      }"
+                    >
+                      <div class="text-xl font-bold text-primary" style="font-family: '${font}', sans-serif;">Aa Bb Cc</div>
+                      <div class="text-xs font-tech text-muted mt-1">${font}</div>
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Style Preview Card -->
+            <div class="lg:col-span-5">
+              <div class="rounded-3xl bg-surface border border-strong p-6 sticky top-24 space-y-5">
+                <div class="text-xs font-tech uppercase tracking-widest text-muted">Live Theme Preview</div>
+                <div class="rounded-2xl bg-main border border-subtle p-5 space-y-4">
+                  <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-subtle text-[11px] font-tech text-primary">
+                    <span class="w-2 h-2 rounded-full accent-bg"></span>
+                    ${escapeHtml(appState.profile.availability)}
+                  </span>
+                  <h4 class="font-display font-extrabold text-2xl text-primary leading-tight">
+                    ${escapeHtml(appState.profile.heroHeadline)}
+                  </h4>
+                  <p class="text-xs text-secondary leading-relaxed">
+                    Your buttons, highlights, badges, and generative canvas artworks synchronize automatically with this theme.
+                  </p>
+                  <div class="flex items-center gap-2.5 pt-2">
+                    <span class="btn-accent px-4 py-2 rounded-xl text-xs font-semibold">Primary CTA</span>
+                    <span class="btn-outline px-4 py-2 rounded-xl text-xs font-semibold">Secondary</span>
+                  </div>
+                </div>
+                <button type="button" onclick="switchToPublic()" class="btn-accent w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                  <span>Inspect on Public Site</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function updateThemeProp(key, value, persist = true) {
+      appState.theme[key] = value;
+      applyTheme();
+      if (persist) {
+        saveState('Theme appearance updated');
+        renderAdminApp();
+      }
+    }
+
+    /* --- ADMIN TAB 6: CLIENT MESSAGES INBOX --- */
+    function renderAdminInbox() {
+      const msgs = appState.messages || [];
+      return `
+        <div class="space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display font-bold text-2xl text-primary">Client Messages Inbox</h2>
+              <p class="text-sm text-secondary mt-1">Inquiries submitted via your public Contact form appear here immediately.</p>
+            </div>
+            ${
+              msgs.some((m) => !m.read)
+                ? `<button type="button" onclick="markAllMessagesRead()" class="btn-outline px-4 py-2.5 rounded-xl text-xs font-tech font-semibold self-start sm:self-auto">Mark All as Read</button>`
+                : ''
+            }
+          </div>
+
+          ${
+            msgs.length === 0
+              ? `
+            <div class="rounded-3xl bg-surface border border-subtle p-14 text-center">
+              <i data-lucide="inbox" class="w-10 h-10 text-muted mx-auto mb-3"></i>
+              <h3 class="font-display font-bold text-lg text-primary">Your inbox is empty</h3>
+              <p class="text-sm text-secondary mt-1">Submit a test inquiry on the public Contact section to see it arrive here live.</p>
+            </div>
+          `
+              : `
+            <div class="space-y-4">
+              ${msgs
+                .map(
+                  (m) => `
+                <div class="rounded-3xl bg-surface border ${!m.read ? 'border-[var(--accent)]' : 'border-subtle'} p-5 sm:p-6 transition">
+                  <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="flex flex-wrap items-center gap-2.5">
+                        ${!m.read ? `<span class="px-2.5 py-0.5 rounded-full accent-bg text-[10px] font-tech font-bold uppercase tracking-wider">New</span>` : ''}
+                        <h3 class="font-display font-bold text-lg text-primary">${escapeHtml(m.name)}</h3>
+                        <a href="mailto:${escapeHtml(m.email)}" class="text-xs font-tech text-secondary hover:text-[var(--accent)]">${escapeHtml(m.email)}</a>
+                      </div>
+                      <div class="flex flex-wrap items-center gap-2 text-xs font-tech text-muted">
+                        <span>${escapeHtml(m.projectType)}</span>
+                        <span>•</span>
+                        <span>Budget: ${escapeHtml(m.budget)}</span>
+                        <span>•</span>
+                        <span>${escapeHtml(m.date)}</span>
+                      </div>
+                    </div>
+
+                    <div class="flex items-center gap-2 shrink-0">
+                      <button type="button" onclick="toggleMessageRead('${escapeHtml(m.id)}')" class="btn-outline px-3 py-1.5 rounded-xl text-xs font-medium">
+                        ${m.read ? 'Mark Unread' : 'Mark Read'}
+                      </button>
+                      <a href="mailto:${escapeHtml(m.email)}?subject=${encodeURIComponent('Re: ' + m.projectType + ' Inquiry')}" class="btn-accent px-3 py-1.5 rounded-xl text-xs font-semibold">Reply</a>
+                      <button type="button" onclick="deleteMessage('${escapeHtml(m.id)}')" class="px-2.5 py-1.5 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                      </button>
+                    </div>
+                  </div>
+
+                  <p class="mt-4 p-4 rounded-2xl bg-main border border-subtle text-sm text-primary leading-relaxed whitespace-pre-line">${escapeHtml(m.message)}</p>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          `
+          }
+        </div>
+      `;
+    }
+
+    function toggleMessageRead(id) {
+      const m = appState.messages.find((item) => item.id === id);
+      if (!m) return;
+      m.read = !m.read;
+      saveState(m.read ? 'Marked as read' : 'Marked as unread');
+      renderAdminApp();
+    }
+
+    function markAllMessagesRead() {
+      appState.messages.forEach((m) => (m.read = true));
+      saveState('All messages marked as read');
+      renderAdminApp();
+    }
+
+    function deleteMessage(id) {
+      appState.messages = appState.messages.filter((m) => m.id !== id);
+      saveState('Message deleted');
+      renderAdminApp();
+    }
+
+    /* --- ADMIN TAB 7: BACKUP & RESET CONTROLS --- */
+    function renderAdminBackup() {
+      return `
+        <div class="space-y-6">
+          <div>
+            <h2 class="font-display font-bold text-2xl text-primary">Backup, Export &amp; Reset</h2>
+            <p class="text-sm text-secondary mt-1">Export your entire portfolio configuration and projects as JSON, restore from a backup, or reset to demo defaults.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Export JSON -->
+            <div class="rounded-3xl bg-surface border border-subtle p-6 flex flex-col justify-between gap-6">
+              <div>
+                <div class="w-11 h-11 rounded-2xl accent-bg flex items-center justify-center mb-4">
+                  <i data-lucide="download" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-primary">Export Portfolio JSON</h3>
+                <p class="text-xs sm:text-sm text-secondary mt-2 leading-relaxed">
+                  Download a complete backup file containing your profile, theme, services, skills, projects, and inbox messages.
+                </p>
+              </div>
+              <button type="button" onclick="exportPortfolioJSON()" class="btn-accent w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2">
+                <i data-lucide="file-down" class="w-4 h-4"></i>
+                <span>Download .JSON Backup</span>
+              </button>
+            </div>
+
+            <!-- Import JSON -->
+            <div class="rounded-3xl bg-surface border border-subtle p-6 flex flex-col justify-between gap-6">
+              <div>
+                <div class="w-11 h-11 rounded-2xl bg-main border border-strong flex items-center justify-center accent-text mb-4">
+                  <i data-lucide="upload" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-primary">Import JSON Backup</h3>
+                <p class="text-xs sm:text-sm text-secondary mt-2 leading-relaxed">
+                  Restore a previously exported portfolio backup file to instantly sync your content across devices or browsers.
+                </p>
+              </div>
+              <label class="btn-outline w-full py-3 rounded-xl text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="file-up" class="w-4 h-4"></i>
+                <span>Select .JSON File</span>
+                <input type="file" accept="application/json,.json" onchange="importPortfolioJSON(event)" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Reset to Defaults -->
+            <div class="rounded-3xl bg-surface border border-red-500/25 p-6 flex flex-col justify-between gap-6">
+              <div>
+                <div class="w-11 h-11 rounded-2xl bg-red-500/15 text-red-400 flex items-center justify-center mb-4">
+                  <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg text-primary">Reset to Demo Defaults</h3>
+                <p class="text-xs sm:text-sm text-secondary mt-2 leading-relaxed">
+                  Revert all projects, theme colors, bio, services, and sample inquiries back to the original Kan Sovath studio template.
+                </p>
+              </div>
+              <button type="button" onclick="confirmResetDefaults()" class="w-full py-3 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-400 text-sm font-semibold flex items-center justify-center gap-2 transition">
+                <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                <span>Reset Demo Data</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function exportPortfolioJSON() {
+      try {
+        const jsonStr = JSON.stringify(appState, null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const slug = (appState.profile.name || 'portfolio').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+        a.href = url;
+        a.download = `${slug}-portfolio-backup.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Portfolio JSON backup downloaded', 'success');
+      } catch (err) {
+        showToast('Failed to export backup', 'error');
+      }
+    }
+
+    function importPortfolioJSON(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed || !parsed.profile || !Array.isArray(parsed.projects)) {
+            throw new Error('Invalid portfolio backup format.');
+          }
+          appState = {
+            theme: { ...deepClone(DEFAULT_STATE.theme), ...(parsed.theme || {}) },
+            profile: { ...deepClone(DEFAULT_STATE.profile), ...parsed.profile },
+            skills: Array.isArray(parsed.skills) ? parsed.skills : deepClone(DEFAULT_STATE.skills),
+            services: Array.isArray(parsed.services) ? parsed.services : deepClone(DEFAULT_STATE.services),
+            projects: parsed.projects,
+            messages: Array.isArray(parsed.messages) ? parsed.messages : [],
+          };
+          applyTheme();
+          saveState('Portfolio backup imported successfully!');
+          renderAdminApp();
+        } catch (err) {
+          showToast(err.message || 'Could not import JSON file', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function confirmResetDefaults() {
+      openConfirmDialog({
+        title: 'Reset to Demo Defaults?',
+        message: 'This will replace all your custom edits, uploaded project covers, and messages with the original studio demo template.',
+        confirmLabel: 'Yes, Reset Everything',
+        danger: true,
+        onConfirm: () => {
+          appState = deepClone(DEFAULT_STATE);
+          applyTheme();
+          saveState('Portfolio restored to demo defaults');
+          renderAdminApp();
+        },
+      });
+    }
+
+    /* ========================================================================
+       8. INITIALIZATION & GLOBAL KEYBOARD SHORTCUTS
+       ======================================================================== */
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const root = document.getElementById('modal-root');
+        if (root && root.lastElementChild) {
+          root.lastElementChild.remove();
+          AnimationManager.stop('modal-showreel-player');
+        }
+      }
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      appState = loadState();
+      applyTheme();
+      renderPublicSite();
+    });
+  </script>
+</body>
+</html>
